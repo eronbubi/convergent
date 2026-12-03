@@ -14,7 +14,7 @@ export const site = {
   email: 'hallo@webron.ch',
   phone: '+41 00 000 00 00', // Anzeigeformat
   phoneHref: '+41000000000', // für tel:-Links, ohne Leerzeichen
-  whatsapp: '41000000000', // internationale Nummer ohne + und ohne Leerzeichen
+  whatsapp: '41763465255', // 076 346 52 55 – internationale Nummer ohne + und ohne Leerzeichen
   address: {
     street: 'Musterstrasse 1', // TODO
     zip: '8500', // TODO

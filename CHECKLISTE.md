@@ -5,7 +5,7 @@ Alles, was noch ausgefüllt oder entschieden werden muss. Platzhalter sind im Co
 ## Kontaktdaten · `src/data/site.ts`
 - [ ] E-Mail-Adresse (`email`)
 - [ ] Telefonnummer (`phone` und `phoneHref`)
-- [ ] WhatsApp-Nummer (`whatsapp`, Format `41791234567`)
+- [x] WhatsApp-Nummer (`whatsapp`: 076 346 52 55)
 - [ ] Adresse (`street`, `zip`, `city`) und ggf. genauere Koordinaten (`geo`)
 - [ ] Exakte Firmenbezeichnung (`legalName`)
 - [ ] Social-Profile und Google-Business-Link (`social`), leere Einträge werden nicht ausgegeben
