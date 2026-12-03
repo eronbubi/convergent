@@ -1,0 +1,129 @@
+---
+import AuroraBackground from '../motion/AuroraBackground.astro';
+import SplitWords from '../motion/SplitWords.astro';
+import Reveal from '../motion/Reveal.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const promises = ['Fixpreis ab 750 CHF', 'Zahlung erst nach Abnahme', 'Die Website gehört dir'];
+---
+
+<section class="hero relative isolate overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-20 md:pt-[calc(var(--header-h)+6rem)] md:pb-28" aria-labelledby="hero-title">
+  <AuroraBackground />
+
+  <div class="container-x">
+    <p class="hero-eyebrow eyebrow">Webdesign aus dem Thurgau</p>
+
+    <h1 id="hero-title" class="h-display mt-6 max-w-[14ch]">
+      <SplitWords text="Websites, die gefunden werden." highlight={['gefunden']} delay={80} />
+    </h1>
+
+    <div class="mt-10 grid items-end gap-12 lg:mt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div>
+        <p class="hero-lead lead max-w-xl">
+          Wir bauen schnelle, moderne Websites für KMU, Handwerker und Privatpersonen. Damit dich Kunden bei Google
+          finden, dir vertrauen und sich bei dir melden. <span class="text-fg"
+            >Mehr Anfragen, mehr Sichtbarkeit, weniger Stress.</span
+          >
+        </p>
+
+        <div class="hero-cta mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Button href="#kontakt" size="lg" magnetic>Gratis Erstgespräch</Button>
+          <Button href="#website-check" size="lg" variant="secondary" icon="gauge">Gratis Website-Check</Button>
+        </div>
+
+        <ul class="hero-promises mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[0.9375rem] text-muted">
+          {
+            promises.map((p) => (
+              <li class="inline-flex items-center gap-2">
+                <span class="inline-flex size-5 items-center justify-center rounded-full bg-accent/15 text-accent">
+                  <Icon name="check" size={13} strokeWidth={3} />
+                </span>
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <Reveal effect="blur" delay={500}>
+        <a
+          href="#beweis"
+          class="live-card group card spotlight block overflow-hidden p-6 transition-colors hover:border-accent/40 sm:p-7"
+          aria-describedby="live-card-hint"
+        >
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-sm font-medium text-muted">
+                <span class="live-dot relative inline-flex size-2.5 rounded-full bg-accent"></span>
+                Live auf deinem Gerät gemessen
+              </span>
+              <Icon name="arrowUpRight" size={18} class="text-subtle transition-colors group-hover:text-accent" />
+            </div>
+            <dl class="mt-6 grid grid-cols-2 gap-6">
+              <div>
+                <dt class="text-sm text-muted">Diese Seite war sichtbar nach</dt>
+                <dd class="mt-1 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                  <span class="tabular" data-live="lcp">–</span>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-sm text-muted">Übertragene Daten</dt>
+                <dd class="mt-1 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                  <span class="tabular" data-live="bytes">–</span>
+                </dd>
+              </div>
+            </dl>
+            <p id="live-card-hint" class="mt-6 text-sm text-subtle">
+              Echte Werte aus deinem Browser. Genau das bauen wir auch für dich. <span class="text-fg underline decoration-accent/50 underline-offset-4 group-hover:decoration-accent">Alle Messwerte ansehen</span>
+            </p>
+          </div>
+        </a>
+      </Reveal>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow,
+    .hero-lead,
+    .hero-cta,
+    .hero-promises {
+      animation: hero-fade 1s var(--ease-out-expo) both;
+    }
+    .hero-eyebrow {
+      animation-delay: 0ms;
+    }
+    .hero-lead {
+      animation-delay: 350ms;
+    }
+    .hero-cta {
+      animation-delay: 480ms;
+    }
+    .hero-promises {
+      animation-delay: 600ms;
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: ping 2s var(--ease-out-quart) 1.2s 2;
+    }
+  }
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes ping {
+    75%,
+    100% {
+      scale: 2.4;
+      opacity: 0;
+    }
+  }
+</style>

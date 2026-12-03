@@ -1,0 +1,417 @@
+---
+import { packages, carePlans, chf } from '../../data/pricing';
+import { calculateRoi } from '../../lib/roi';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+// Startwerte (werden serverseitig gerendert, damit ohne JS ein Beispiel sichtbar ist)
+const defaults = { orderValue: 400, packageId: 'standard', careId: 'care' } as const;
+const pkg = packages.find((p) => p.id === defaults.packageId)!;
+const care = carePlans.find((c) => c.id === defaults.careId)!;
+const result = calculateRoi({ orderValue: defaults.orderValue, packagePrice: pkg.price, careMonthly: care.monthly });
+
+// Feste Skala, damit sich Pakete beim Umschalten sichtbar unterscheiden
+const maxPackage = Math.max(...packages.map((p) => p.price));
+const maxCare = Math.max(...carePlans.map((c) => c.monthly));
+const yMax = Math.ceil((maxPackage + maxCare * 12) / 1000) * 1000;
+const gridLines = Array.from({ length: yMax / 1000 + 1 }, (_, i) => i * 1000);
+
+const careOptions = [{ id: 'none', name: 'Ohne Abo', monthly: 0 }, ...carePlans];
+const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
+---
+
+<section id="rechner" class="section" aria-labelledby="rechner-title">
+  <div class="container-x">
+    <SectionHeader
+      id="rechner-title"
+      eyebrow="Lohnt sich das für dich?"
+      title="Rechne es selbst nach."
+      lead="Eine Website kostet Geld. Die Frage ist, wie viele zusätzliche Aufträge sie braucht, bis sie bezahlt ist. Gib deine Zahlen ein, die Rechnung läuft nur in deinem Browser."
+    />
+
+    <Reveal effect="up">
+      <form
+        id="roi-form"
+        class="roi card grid overflow-hidden lg:grid-cols-[0.9fr_1.1fr]"
+        data-ymax={yMax}
+        data-packages={JSON.stringify(packages.map((p) => ({ id: p.id, name: p.name, price: p.price })))}
+        data-care={JSON.stringify(careOptions.map((c) => ({ id: c.id, name: c.name, monthly: c.monthly })))}
+        onsubmit="return false"
+        aria-label="ROI-Rechner"
+      >
+        <!-- Eingaben -->
+        <div class="space-y-8 border-b border-white/8 p-6 sm:p-9 lg:border-r lg:border-b-0">
+          <div>
+            <label for="roi-value" class="field-label">Was bringt dir ein zusätzlicher Auftrag oder Kunde im Schnitt?</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 font-medium text-muted">CHF</span>
+              <input
+                id="roi-value"
+                name="orderValue"
+                type="number"
+                inputmode="numeric"
+                min="10"
+                max="1000000"
+                step="10"
+                value={defaults.orderValue}
+                class="field pl-14 font-display text-2xl font-semibold tabular"
+                aria-describedby="roi-value-hint"
+              />
+            </div>
+            <input
+              id="roi-range"
+              type="range"
+              min="50"
+              max="5000"
+              step="50"
+              value={defaults.orderValue}
+              class="roi-range mt-4 w-full"
+              aria-label="Auftragswert mit Schieberegler einstellen"
+            />
+            <p id="roi-value-hint" class="mt-3 text-sm text-subtle">
+              Am ehrlichsten rechnest du mit dem, was nach Material und Aufwand übrig bleibt.
+            </p>
+          </div>
+
+          <fieldset>
+            <legend class="field-label">Dein Paket</legend>
+            <div class="segmented grid grid-cols-3 gap-2">
+              {
+                packages.map((p) => (
+                  <label class="seg">
+                    <input type="radio" name="package" value={p.id} checked={p.id === defaults.packageId} class="sr-only" />
+                    <span class="block font-semibold">{p.name}</span>
+                    <span class="block text-sm text-muted tabular">ab {chf(p.price)}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="field-label">Hosting und Pflege</legend>
+            <div class="segmented grid grid-cols-3 gap-2">
+              {
+                careOptions.map((c) => (
+                  <label class="seg">
+                    <input type="radio" name="care" value={c.id} checked={c.id === defaults.careId} class="sr-only" />
+                    <span class="block font-semibold">{c.name}</span>
+                    <span class="block text-sm text-muted tabular">{c.monthly ? `${c.monthly} CHF/Mt.` : 'selbst'}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-5 text-sm text-muted">
+            <p class="font-medium text-fg">So rechnen wir</p>
+            <p class="mt-2">
+              Paketpreis geteilt durch den Wert eines Auftrags, aufgerundet. Für den Verlauf kommen die monatlichen
+              Abo-Kosten dazu. Domain und Werbebudget sind nicht eingerechnet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ergebnis -->
+        <div class="flex flex-col p-6 sm:p-9">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="text-muted">Beispielrechnung</p>
+            <p class="mt-2 font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+              Du brauchst nur{' '}
+              <span class="roi-big text-accent tabular" data-out="breakEven">{result.ordersToBreakEven}</span>{' '}
+              <span data-out="breakEvenLabel">{result.ordersToBreakEven === 1 ? 'zusätzlichen Auftrag' : 'zusätzliche Aufträge'}</span>,
+              bis sich deine Website bezahlt gemacht hat.
+            </p>
+            <p class="mt-4 text-muted" data-out="yearText">
+              Inklusive {care.name} über 12 Monate kostet dich das erste Jahr {chf(result.firstYearCost)} CHF. Das
+              entspricht {result.ordersFirstYear} Aufträgen im ganzen Jahr.
+            </p>
+          </div>
+
+          <!-- Verlauf über 12 Monate -->
+          <figure class="mt-8">
+            <figcaption class="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+              <span class="font-medium text-fg">Kosten kumuliert über 12 Monate (CHF)</span>
+              <span class="flex items-center gap-4 text-muted">
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-[3px] bg-accent"></span>Website</span>
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-[3px] bg-white/45"></span>Abo</span>
+              </span>
+            </figcaption>
+            <div class="chart relative h-56 pl-12 sm:h-64" aria-hidden="true">
+              {
+                gridLines.map((g) => (
+                  <div class="absolute right-0 left-12 border-t border-white/7" style={`bottom:${pct(g)}`}>
+                    <span class="absolute -top-2.5 -left-12 w-10 text-right text-xs text-subtle tabular">
+                      {g === 0 ? '0' : `${g / 1000}k`}
+                    </span>
+                  </div>
+                ))
+              }
+              <div class="relative z-10 flex h-full items-end gap-[3px] sm:gap-1.5">
+                {
+                  result.months.map((mo) => (
+                    <div class="bar group relative flex h-full flex-1 flex-col justify-end" data-month={mo.month}>
+                      <div class="bar-care rounded-t-[4px] bg-white/45" style={`height:${pct(mo.cost - pkg.price)}`} />
+                      <div class="bar-pkg mt-[2px] rounded-t-[4px] bg-accent" style={`height:${pct(pkg.price)}`} />
+                      <div class="tooltip">
+                        <strong data-tip="title">{mo.month === 0 ? 'Start' : `Monat ${mo.month}`}</strong>
+                        <span data-tip="cost">{chf(mo.cost)} CHF</span>
+                        <span data-tip="orders">≈ {mo.orders} Aufträge</span>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="mt-2 flex gap-[3px] pl-12 text-center text-xs text-subtle sm:gap-1.5" aria-hidden="true">
+              {result.months.map((mo) => <span class="flex-1">{mo.month === 0 ? 'Start' : mo.month % 3 === 0 ? mo.month : ''}</span>)}
+            </div>
+          </figure>
+
+          <details class="mt-6 text-sm">
+            <summary class="cursor-pointer text-muted hover:text-fg">Verlauf als Tabelle anzeigen</summary>
+            <table class="mt-4 w-full text-left tabular">
+              <thead class="text-subtle">
+                <tr><th class="py-1 font-medium">Monat</th><th class="py-1 font-medium">Kosten kumuliert</th><th class="py-1 font-medium">Nötige Aufträge</th></tr>
+              </thead>
+              <tbody data-out="table">
+                {
+                  result.months.map((mo) => (
+                    <tr class="border-t border-white/8">
+                      <td class="py-1.5">{mo.month === 0 ? 'Start' : mo.month}</td>
+                      <td class="py-1.5">{chf(mo.cost)} CHF</td>
+                      <td class="py-1.5">{mo.orders}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </details>
+
+          <div class="mt-8 flex flex-col gap-5 border-t border-white/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="flex max-w-sm items-start gap-2.5 text-sm text-subtle">
+              <Icon name="info" size={18} class="mt-0.5 shrink-0" />
+              <span>Nur eine Beispielrechnung, kein Versprechen. Wie viele Anfragen deine Website bringt, hängt von deiner Branche, deiner Region und deinem Angebot ab.</span>
+            </p>
+            <Button href="#kontakt" class="shrink-0" data-roi-cta>Passt für mich</Button>
+          </div>
+        </div>
+      </form>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .seg {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.02);
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .seg:hover {
+    border-color: rgb(255 255 255 / 0.25);
+  }
+  .seg:has(input:checked) {
+    border-color: var(--color-accent);
+    background: rgb(212 255 58 / 0.08);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+  .seg:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .roi-range {
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent) var(--fill, 8%),
+      rgb(255 255 255 / 0.12) var(--fill, 8%)
+    );
+    cursor: pointer;
+  }
+  .roi-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-fg);
+    border: 4px solid var(--color-accent);
+    box-shadow: 0 0 0 6px rgb(212 255 58 / 0.15);
+  }
+  .roi-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-fg);
+    border: 4px solid var(--color-accent);
+    box-shadow: 0 0 0 6px rgb(212 255 58 / 0.15);
+  }
+
+  .roi-big {
+    display: inline-block;
+  }
+  .roi-big.is-bumped {
+    animation: bump 0.6s var(--ease-spring);
+  }
+  @keyframes bump {
+    40% {
+      scale: 1.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar-care,
+    .bar-pkg {
+      transition: height 0.7s var(--ease-out-expo);
+      transition-delay: calc(var(--d, 0) * 30ms);
+    }
+  }
+  .bar:hover .bar-pkg,
+  .bar:hover .bar-care {
+    filter: brightness(1.15);
+  }
+
+  .tooltip {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 20;
+    display: grid;
+    gap: 0.125rem;
+    min-width: 9rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    background: var(--color-ink-700);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--color-muted);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .tooltip strong {
+    color: var(--color-fg);
+  }
+  .bar:hover .tooltip {
+    opacity: 1;
+  }
+  .bar[data-month='0'] .tooltip,
+  .bar[data-month='1'] .tooltip {
+    left: 0;
+    translate: 0 0;
+  }
+  .bar[data-month='11'] .tooltip,
+  .bar[data-month='12'] .tooltip {
+    left: auto;
+    right: 0;
+    translate: 0 0;
+  }
+  .bar:first-child .bar-pkg {
+    margin-top: 0;
+  }
+</style>
+
+<script>
+  import { calculateRoi } from '../../lib/roi';
+
+  const form = document.getElementById('roi-form') as HTMLFormElement | null;
+  if (form) {
+    const packages = JSON.parse(form.dataset.packages!) as { id: string; name: string; price: number }[];
+    const cares = JSON.parse(form.dataset.care!) as { id: string; name: string; monthly: number }[];
+    const yMax = Number(form.dataset.ymax);
+    const valueInput = form.querySelector<HTMLInputElement>('#roi-value')!;
+    const range = form.querySelector<HTMLInputElement>('#roi-range')!;
+    const out = (k: string) => form.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const nf = new Intl.NumberFormat('de-CH');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let last = -1;
+
+    const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
+    const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
+    const syncRangeFill = () => {
+      const min = Number(range.min);
+      const max = Number(range.max);
+      const v = Math.min(max, Math.max(min, Number(range.value)));
+      range.style.setProperty('--fill', `${((v - min) / (max - min)) * 100}%`);
+    };
+
+    const render = () => {
+      const orderValue = Math.min(1_000_000, Math.max(10, Number(valueInput.value) || 0));
+      const pkgId = (form.querySelector<HTMLInputElement>('input[name="package"]:checked')?.value ?? 'standard');
+      const careId = (form.querySelector<HTMLInputElement>('input[name="care"]:checked')?.value ?? 'none');
+      const pkg = packages.find((p) => p.id === pkgId)!;
+      const care = cares.find((c) => c.id === careId)!;
+      const r = calculateRoi({ orderValue, packagePrice: pkg.price, careMonthly: care.monthly });
+
+      const big = out('breakEven');
+      big.textContent = String(r.ordersToBreakEven);
+      out('breakEvenLabel').textContent = plural(r.ordersToBreakEven, 'zusätzlichen Auftrag', 'zusätzliche Aufträge');
+      if (last !== -1 && last !== r.ordersToBreakEven && !reduce) {
+        big.classList.remove('is-bumped');
+        void big.offsetWidth; // Animation neu starten
+        big.classList.add('is-bumped');
+      }
+      last = r.ordersToBreakEven;
+
+      const perMonth = r.ordersFirstYear / 12;
+      out('yearText').textContent = care.monthly
+        ? `Inklusive ${care.name} über 12 Monate kostet dich das erste Jahr ${nf.format(r.firstYearCost)} CHF. Das entspricht ${r.ordersFirstYear} ${plural(r.ordersFirstYear, 'Auftrag', 'Aufträgen')} im ganzen Jahr${perMonth < 1 ? '' : `, also etwa ${nf.format(Math.round(perMonth * 10) / 10)} pro Monat`}.`
+        : `Ohne Abo bleibt es bei ${nf.format(pkg.price)} CHF einmalig. Hosting und Domain organisierst du dann selbst, meist für wenige Franken im Monat.`;
+
+      form.querySelectorAll<HTMLElement>('.bar').forEach((bar, i) => {
+        const mo = r.months[i];
+        bar.style.setProperty('--d', String(i));
+        bar.querySelector<HTMLElement>('.bar-care')!.style.height = pct(mo.cost - pkg.price);
+        bar.querySelector<HTMLElement>('.bar-pkg')!.style.height = pct(pkg.price);
+        bar.querySelector<HTMLElement>('[data-tip="cost"]')!.textContent = `${nf.format(mo.cost)} CHF`;
+        bar.querySelector<HTMLElement>('[data-tip="orders"]')!.textContent =
+          `≈ ${mo.orders} ${plural(mo.orders, 'Auftrag', 'Aufträge')}`;
+      });
+
+      out('table').innerHTML = r.months
+        .map(
+          (mo) =>
+            `<tr class="border-t border-white/8"><td class="py-1.5">${mo.month === 0 ? 'Start' : mo.month}</td><td class="py-1.5">${nf.format(mo.cost)} CHF</td><td class="py-1.5">${mo.orders}</td></tr>`,
+        )
+        .join('');
+
+      // Für das Kontaktformular merken (nur in dieser Seite, nicht gespeichert)
+      form.dataset.summary = `Paket ${pkg.name}${care.monthly ? ` mit ${care.name}` : ''}`;
+    };
+
+    valueInput.addEventListener('input', () => {
+      range.value = valueInput.value;
+      syncRangeFill();
+      render();
+    });
+    range.addEventListener('input', () => {
+      valueInput.value = range.value;
+      syncRangeFill();
+      render();
+    });
+    form.addEventListener('change', render);
+
+    form.querySelector('[data-roi-cta]')?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('webron:prefill', { detail: { topic: form.dataset.summary } }));
+    });
+
+    syncRangeFill();
+    render();
+  }
+</script>

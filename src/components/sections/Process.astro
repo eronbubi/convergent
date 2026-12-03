@@ -1,0 +1,64 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const steps: { icon: IconName; title: string; text: string; you: string }[] = [
+  {
+    icon: 'message',
+    title: 'Gespräch',
+    text: 'Wir reden über dein Geschäft, deine Kunden und was die Website erreichen soll. Danach bekommst du eine Fixpreis-Offerte.',
+    you: 'Gratis und unverbindlich, ca. 30 Minuten.',
+  },
+  {
+    icon: 'palette',
+    title: 'Design',
+    text: 'Wir gestalten den Auftritt passend zu dir. Du gibst Feedback, bis Look und Struktur sitzen.',
+    you: 'Du siehst früh, wohin es geht.',
+  },
+  {
+    icon: 'code',
+    title: 'Umsetzung',
+    text: 'Wir bauen die Seite schnell, sauber und SEO-optimiert. Du prüfst alles auf einer passwortgeschützten Vorschau.',
+    you: 'Kein Risiko: Gezahlt wird erst nach Abnahme.',
+  },
+  {
+    icon: 'rocket',
+    title: 'Launch',
+    text: 'Nach der Zahlung geht die Seite live, du bekommst den Code und eine kurze Einführung.',
+    you: '3 Gratis-Änderungen in den ersten 14 Tagen.',
+  },
+];
+---
+
+<section id="ablauf" class="section" aria-labelledby="ablauf-title">
+  <div class="container-x">
+    <SectionHeader
+      id="ablauf-title"
+      eyebrow="Ablauf"
+      title="In vier Schritten online."
+      lead="Klar, planbar und ohne Fachchinesisch. Du weisst bei jedem Schritt, was passiert und was es kostet."
+    />
+
+    <ol class="process relative grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {
+        steps.map((s, i) => (
+          <Reveal as="li" index={i} stagger={120} class="process-step relative flex flex-col">
+            <div class="flex items-center gap-4">
+              <span class="process-num relative z-10 inline-flex size-14 items-center justify-center rounded-full border border-accent/40 bg-ink-950 font-display text-xl font-bold text-accent">
+                {i + 1}
+              </span>
+              <span class="hidden h-px flex-1 bg-gradient-to-r from-accent/40 to-transparent lg:block" aria-hidden="true" />
+            </div>
+            <div class="card mt-5 flex flex-1 flex-col p-6">
+              <Icon name={s.icon} size={22} class="text-muted" />
+              <h3 class="mt-4 text-2xl">{s.title}</h3>
+              <p class="mt-3 flex-1 text-[0.9375rem] text-muted">{s.text}</p>
+              <p class="mt-5 border-t border-white/8 pt-4 text-[0.9375rem] font-medium">{s.you}</p>
+            </div>
+          </Reveal>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,357 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const rings = [
+  { key: 'performance', label: 'Performance' },
+  { key: 'seo', label: 'SEO' },
+  { key: 'accessibility', label: 'Barrierefreiheit' },
+  { key: 'bestPractices', label: 'Best Practices' },
+];
+const metrics = [
+  { key: 'lcp', label: 'Sichtbar nach', hint: 'Largest Contentful Paint' },
+  { key: 'tbt', label: 'Blockiert', hint: 'Total Blocking Time' },
+  { key: 'cls', label: 'Verrutschen', hint: 'Cumulative Layout Shift' },
+  { key: 'totalBytes', label: 'Seitengewicht', hint: 'Übertragene Daten' },
+];
+const C = 2 * Math.PI * 42;
+---
+
+<section id="website-check" class="section" aria-labelledby="check-title">
+  <div class="container-x">
+    <SectionHeader
+      id="check-title"
+      eyebrow="Gratis Website-Check"
+      title="Wie schnell ist deine Website?"
+      lead="Gib deine Adresse ein und du bekommst in rund 20 Sekunden echte Werte zu Ladezeit und SEO, direkt von Google gemessen. Gratis und ohne Anmeldung."
+    />
+
+    <Reveal effect="up">
+      <div class="card overflow-hidden">
+        <form id="check-form" class="grid gap-4 border-b border-white/8 p-6 sm:p-9 lg:grid-cols-[1fr_auto_auto] lg:items-end" novalidate>
+          <div>
+            <label for="check-url" class="field-label">Adresse deiner Website</label>
+            <input
+              id="check-url"
+              name="url"
+              type="text"
+              inputmode="url"
+              autocomplete="url"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="meinefirma.ch"
+              required
+              class="field text-lg"
+            />
+          </div>
+          <fieldset class="flex gap-2">
+            <legend class="field-label">Gerät</legend>
+            <label class="check-seg">
+              <input type="radio" name="strategy" value="mobile" checked class="sr-only" />
+              Handy
+            </label>
+            <label class="check-seg">
+              <input type="radio" name="strategy" value="desktop" class="sr-only" />
+              Desktop
+            </label>
+          </fieldset>
+          <Button type="submit" size="lg" icon="search" class="lg:min-w-48" id="check-submit">Jetzt prüfen</Button>
+        </form>
+
+        <div class="p-6 sm:p-9" aria-live="polite" aria-busy="false" id="check-result">
+          <!-- Status -->
+          <div class="mb-7 flex min-h-12 flex-wrap items-center justify-between gap-4">
+            <p id="check-status" class="flex items-center gap-3 text-muted">
+              <Icon name="info" size={18} class="shrink-0" />
+              <span data-status-text>Hier erscheinen die Werte deiner Website.</span>
+            </p>
+            <div class="check-progress hidden h-1.5 w-full overflow-hidden rounded-full bg-white/8 sm:w-56" aria-hidden="true">
+              <div class="check-progress-bar h-full w-1/3 rounded-full bg-accent"></div>
+            </div>
+          </div>
+
+          <!-- Scores (Platz ist reserviert, damit nichts springt) -->
+          <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {
+              rings.map((r) => (
+                <li class="flex flex-col items-center rounded-2xl border border-white/8 bg-white/[0.02] px-3 py-6 text-center">
+                  <div class="relative size-24" data-ring={r.key}>
+                    <svg viewBox="0 0 100 100" class="size-full -rotate-90" aria-hidden="true">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(255 255 255 / 0.08)" stroke-width="7" />
+                      <circle
+                        class="ring-arc"
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        stroke-dasharray={C.toFixed(2)}
+                        stroke-dashoffset={C.toFixed(2)}
+                      />
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center font-display text-3xl font-bold tabular" data-score>
+                      –
+                    </span>
+                  </div>
+                  <span class="mt-3 text-[0.9375rem] font-medium">{r.label}</span>
+                  <span class="mt-1 text-xs text-subtle" data-grade>&nbsp;</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {
+              metrics.map((m) => (
+                <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-5" data-metric={m.key}>
+                  <dt class="text-sm text-muted">
+                    {m.label}
+                    <span class="block text-xs text-subtle">{m.hint}</span>
+                  </dt>
+                  <dd class="mt-2 font-display text-2xl font-semibold tabular" data-value>
+                    –
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div id="check-tips" class="mt-6 hidden rounded-2xl border border-white/8 bg-white/[0.02] p-6">
+            <h3 class="font-sans text-base font-semibold tracking-normal">Wo deine Seite am meisten gewinnen kann</h3>
+            <ul class="mt-3 space-y-2 text-[0.9375rem] text-muted" data-tips></ul>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-5 border-t border-white/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="max-w-xl text-sm text-subtle">
+              Die Adresse wird zur Messung an Google PageSpeed Insights übermittelt. Wir speichern weder die Adresse noch
+              das Ergebnis. Werte können zwischen zwei Messungen leicht schwanken.
+            </p>
+            <Button href="#kontakt" variant="secondary" class="shrink-0" id="check-cta">Ergebnis besprechen</Button>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+
+    <Reveal class="mt-10 grid gap-6 md:grid-cols-3">
+      <p class="font-display text-2xl leading-tight font-semibold tracking-tight">Was du davon hast:</p>
+      <p class="text-muted md:col-span-2">
+        Du weisst in 20 Sekunden, ob deine aktuelle Website Kunden kostet. Ist sie langsam oder für Google schwer zu
+        lesen, zeigen wir dir im Gespräch gratis, was sich lohnt, und was nicht.
+      </p>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .check-seg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding: 0 1.25rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    cursor: pointer;
+    font-weight: 550;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .check-seg:hover {
+    border-color: rgb(255 255 255 / 0.25);
+  }
+  .check-seg:has(input:checked) {
+    border-color: var(--color-accent);
+    background: rgb(212 255 58 / 0.08);
+  }
+  .check-seg:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  [data-ring] {
+    color: rgb(255 255 255 / 0.2);
+  }
+  [data-ring][data-level='good'] {
+    color: var(--color-accent);
+  }
+  [data-ring][data-level='ok'] {
+    color: #ffc53d;
+  }
+  [data-ring][data-level='bad'] {
+    color: var(--color-danger);
+  }
+  .ring-arc {
+    transition: stroke-dashoffset 1.4s var(--ease-out-expo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring-arc {
+      transition: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .check-progress-bar {
+      animation: indeterminate 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes indeterminate {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 300% 0;
+    }
+  }
+</style>
+
+<script>
+  import { countUp } from '../motion/motion';
+
+  const form = document.getElementById('check-form') as HTMLFormElement | null;
+  const result = document.getElementById('check-result')!;
+  const statusText = result.querySelector<HTMLElement>('[data-status-text]')!;
+  const progress = result.querySelector<HTMLElement>('.check-progress')!;
+  const submit = document.getElementById('check-submit') as HTMLButtonElement;
+  const tipsBox = document.getElementById('check-tips')!;
+  const cta = document.getElementById('check-cta');
+  const C = 2 * Math.PI * 42;
+  const nf1 = new Intl.NumberFormat('de-CH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf2 = new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const nf0 = new Intl.NumberFormat('de-CH');
+  let lastSummary = '';
+
+  const steps = [
+    'Google ruft deine Seite auf …',
+    'Ladezeit wird gemessen …',
+    'Technik und SEO werden geprüft …',
+    'Barrierefreiheit wird geprüft …',
+    'Gleich fertig …',
+  ];
+
+  type Level = 'good' | 'ok' | 'bad';
+  const level = (s: number): Level => (s >= 90 ? 'good' : s >= 50 ? 'ok' : 'bad');
+  const gradeText: Record<Level, string> = { good: 'Sehr gut', ok: 'Ausbaufähig', bad: 'Schwach' };
+
+  const reset = () => {
+    result.querySelectorAll<HTMLElement>('[data-ring]').forEach((ring) => {
+      ring.removeAttribute('data-level');
+      ring.querySelector<SVGCircleElement>('.ring-arc')!.style.strokeDashoffset = String(C);
+      ring.querySelector('[data-score]')!.textContent = '–';
+      ring.parentElement!.querySelector('[data-grade]')!.innerHTML = '&nbsp;';
+    });
+    result.querySelectorAll('[data-metric] [data-value]').forEach((el) => (el.textContent = '–'));
+    tipsBox.classList.add('hidden');
+  };
+
+  type CheckData = {
+    url: string;
+    scores: Record<string, number | null>;
+    metrics: Record<string, number | null>;
+    opportunities: { title: string; savingsMs: number }[];
+    seoIssues: { title: string }[];
+  };
+
+  const show = (data: CheckData) => {
+    for (const [key, value] of Object.entries(data.scores)) {
+      const ring = result.querySelector<HTMLElement>(`[data-ring="${key}"]`);
+      if (!ring || value === null) continue;
+      const lvl = level(value);
+      ring.dataset.level = lvl;
+      ring.querySelector<SVGCircleElement>('.ring-arc')!.style.strokeDashoffset = String(C * (1 - value / 100));
+      countUp(ring.querySelector<HTMLElement>('[data-score]')!, value, { duration: 1400 });
+      ring.parentElement!.querySelector('[data-grade]')!.textContent = gradeText[lvl];
+    }
+    const m = data.metrics;
+    const setMetric = (key: string, text: string) => {
+      const el = result.querySelector(`[data-metric="${key}"] [data-value]`);
+      if (el) el.textContent = text;
+    };
+    setMetric('lcp', m.lcp !== null ? `${nf1.format(m.lcp / 1000)} s` : '–');
+    setMetric('tbt', m.tbt !== null ? `${nf0.format(Math.round(m.tbt))} ms` : '–');
+    setMetric('cls', m.cls !== null ? nf2.format(m.cls) : '–');
+    setMetric(
+      'totalBytes',
+      m.totalBytes !== null
+        ? m.totalBytes > 1024 * 1024
+          ? `${nf1.format(m.totalBytes / 1024 / 1024)} MB`
+          : `${nf0.format(Math.round(m.totalBytes / 1024))} KB`
+        : '–',
+    );
+
+    const tips = [
+      ...data.opportunities.map((o) => `${o.title} (spart ca. ${nf1.format(o.savingsMs / 1000)} s)`),
+      ...data.seoIssues.map((s) => `SEO: ${s.title}`),
+    ];
+    const list = tipsBox.querySelector('[data-tips]')!;
+    list.replaceChildren(
+      ...tips.map((t) => {
+        const li = document.createElement('li');
+        li.textContent = `→ ${t}`;
+        return li;
+      }),
+    );
+    tipsBox.classList.toggle('hidden', tips.length === 0);
+
+    const s = data.scores;
+    lastSummary = `Website-Check für ${data.url}: Performance ${s.performance ?? '–'}, SEO ${s.seo ?? '–'}, Barrierefreiheit ${s.accessibility ?? '–'}, Best Practices ${s.bestPractices ?? '–'}.`;
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const url = String(fd.get('url') ?? '').trim();
+    if (!url) {
+      statusText.textContent = 'Bitte gib zuerst die Adresse deiner Website ein.';
+      form.querySelector<HTMLInputElement>('#check-url')?.focus();
+      return;
+    }
+
+    reset();
+    submit.disabled = true;
+    result.setAttribute('aria-busy', 'true');
+    progress.classList.remove('hidden');
+    let i = 0;
+    statusText.textContent = steps[0];
+    const timer = window.setInterval(() => {
+      i = Math.min(i + 1, steps.length - 1);
+      statusText.textContent = steps[i];
+    }, 5000);
+
+    try {
+      const res = await fetch('/api/website-check', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url, strategy: fd.get('strategy') }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? 'Unbekannter Fehler');
+      show(data as CheckData);
+      statusText.textContent = `Ergebnis für ${new URL(data.url).hostname} (${data.strategy === 'desktop' ? 'Desktop' : 'Handy'})`;
+    } catch (err) {
+      statusText.textContent =
+        err instanceof Error && err.message !== 'Failed to fetch'
+          ? err.message
+          : 'Der Check ist gerade nicht erreichbar. Bitte versuch es später nochmals.';
+    } finally {
+      window.clearInterval(timer);
+      submit.disabled = false;
+      result.setAttribute('aria-busy', 'false');
+      progress.classList.add('hidden');
+    }
+  });
+
+  cta?.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('webron:prefill', {
+        detail: { topic: 'Website-Check besprechen', message: lastSummary ? `${lastSummary}\n\n` : '' },
+      }),
+    );
+  });
+
+  // Link "Diese Seite prüfen" (z. B. aus der Beweis-Section): ?check=URL
+  const preset = new URLSearchParams(location.search).get('check');
+  if (preset && form) form.querySelector<HTMLInputElement>('#check-url')!.value = preset;
+</script>

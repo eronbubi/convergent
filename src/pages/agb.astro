@@ -1,0 +1,100 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { site } from '../data/site';
+import { carePlans, changePrices } from '../data/pricing';
+const [care, carePlus] = carePlans;
+---
+
+<PageLayout
+  title="AGB"
+  description="Allgemeine Geschäftsbedingungen von Webron: Zahlung nach Abnahme, Änderungen, Abos, Rechte an der Website."
+  heading="Allgemeine Geschäftsbedingungen"
+  breadcrumb="AGB"
+  path="/agb/"
+>
+  <section class="container-x pb-24">
+    <div class="prose-legal">
+      <p class="rounded-2xl border border-accent/30 bg-accent/5 p-4 text-sm text-fg">
+        Platzhalter: Diese AGB fassen die auf der Website kommunizierten Konditionen zusammen. Bitte vor dem Livegang
+        rechtlich prüfen lassen und ergänzen.
+      </p>
+
+      <h2>1. Geltungsbereich</h2>
+      <p>
+        Diese AGB gelten für alle Leistungen von {site.legalName} («Webron») gegenüber Kundinnen und Kunden («Kunde»),
+        insbesondere Webdesign, Umsetzung, lokales SEO, Hosting und Wartung. Abweichende Vereinbarungen gelten nur, wenn
+        sie schriftlich (auch per E-Mail) bestätigt wurden.
+      </p>
+
+      <h2>2. Offerte und Vertragsabschluss</h2>
+      <p>
+        Grundlage jedes Auftrags ist eine schriftliche Offerte mit Leistungsumfang und Fixpreis. Der Vertrag kommt mit der
+        Annahme der Offerte durch den Kunden zustande. Die auf der Website genannten Preise sind «ab»-Preise.
+      </p>
+
+      <h2>3. Preise</h2>
+      <p>Alle Preise verstehen sich in Schweizer Franken (CHF). Webron ist nicht mehrwertsteuerpflichtig.</p>
+
+      <h2>4. Mitwirkung des Kunden</h2>
+      <p>
+        Der Kunde liefert Inhalte (Texte, Bilder, Logos) rechtzeitig und stellt sicher, dass er über die nötigen Rechte
+        daran verfügt. Verzögerungen durch fehlende Inhalte verlängern die Projektdauer entsprechend.
+      </p>
+
+      <h2>5. Vorschau, Abnahme und Zahlung</h2>
+      <ul>
+        <li>Die fertige Website wird dem Kunden auf einer passwortgeschützten Vorschau präsentiert.</li>
+        <li>Nach der Abnahme stellt Webron Rechnung. Die Rechnung ist zahlbar innert {changePrices.paymentDays} Tagen.</li>
+        <li>Es gibt keine Vorauszahlung und keine Ratenzahlung.</li>
+        <li>Die Live-Schaltung und die Übergabe des Codes erfolgen nach Eingang der Zahlung.</li>
+      </ul>
+
+      <h2>6. Änderungen nach Abgabe</h2>
+      <ul>
+        <li>
+          Innerhalb von {changePrices.freeDays} Tagen nach Abgabe sind {changePrices.freeChanges} Änderungen kostenlos. Eine
+          Änderung ist ein klar abgegrenzter Wunsch, kein komplettes Redesign.
+        </li>
+        <li>
+          Danach: kleine Änderung {changePrices.small} CHF pauschal, mittlere Änderung ab {changePrices.medium} CHF, grössere
+          Änderungen {changePrices.hourly} CHF pro Stunde nach Offerte.
+        </li>
+        <li>Änderungen werden nur an Websites vorgenommen, die von Webron erstellt wurden.</li>
+        <li>
+          Änderungsanfragen erfolgen über das Formular auf <a href="/aenderung-anfragen/">/aenderung-anfragen</a> und werden
+          innerhalb von {changePrices.responseDays} Werktagen bearbeitet.
+        </li>
+      </ul>
+
+      <h2>7. Abos (Hosting und Pflege)</h2>
+      <ul>
+        <li>{care.name}: {care.monthly} CHF pro Monat. Enthält: {care.features.join(', ')}.</li>
+        <li>{carePlus.name}: {carePlus.monthly} CHF pro Monat. Enthält: {carePlus.features.join(', ')}.</li>
+        <li>Nicht bezogene Änderungen verfallen am Monatsende. [Bitte prüfen.]</li>
+        <li>Laufzeit und Kündigungsfrist: [ergänzen, z. B. monatlich kündbar auf Ende des Folgemonats].</li>
+      </ul>
+
+      <h2>8. Rechte an der Website</h2>
+      <p>
+        Nach vollständiger Bezahlung gehen die Nutzungsrechte an der erstellten Website und am Code auf den Kunden über.
+        Webron darf das Projekt als Referenz nennen, sofern der Kunde nicht widerspricht.
+      </p>
+
+      <h2>9. Kosten Dritter</h2>
+      <p>
+        Domain, Werbebudget (z. B. Google Ads), kostenpflichtige Tools und Lizenzen laufen auf Konten des Kunden und werden
+        direkt vom Kunden bezahlt. Webron erhält bei Bedarf Zugriff, um diese einzurichten.
+      </p>
+
+      <h2>10. Gewährleistung und Haftung</h2>
+      <p>
+        Webron erbringt die Leistungen sorgfältig nach aktuellem Stand der Technik. Für bestimmte Platzierungen in
+        Suchmaschinen, Besucherzahlen oder Umsätze wird keine Garantie übernommen. Die Haftung ist, soweit gesetzlich
+        zulässig, auf Vorsatz und grobe Fahrlässigkeit beschränkt.
+      </p>
+
+      <h2>11. Anwendbares Recht und Gerichtsstand</h2>
+      <p>Es gilt Schweizer Recht. Gerichtsstand ist [Ort ergänzen, z. B. Frauenfeld].</p>
+    </div>
+  </section>
+</PageLayout>

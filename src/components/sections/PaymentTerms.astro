@@ -1,0 +1,125 @@
+---
+import { carePlans, changePrices } from '../../data/pricing';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import SpotlightCard from '../motion/SpotlightCard.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'lock',
+    title: 'Vorschau mit Passwort',
+    text: 'Du siehst deine fertige Website auf einer passwortgeschützten Vorschau, bevor du einen Franken bezahlst.',
+  },
+  {
+    icon: 'receipt',
+    title: 'Zahlung nach Abnahme',
+    text: `Erst wenn du zufrieden bist, kommt die Rechnung, zahlbar innert ${changePrices.paymentDays} Tagen. Keine Vorauszahlung, keine Ratenzahlung.`,
+  },
+  {
+    icon: 'rocket',
+    title: 'Live-Schaltung und Code',
+    text: 'Nach der Zahlung schalten wir die Seite live und übergeben dir den kompletten Code.',
+  },
+];
+
+const changes = [
+  { label: 'Kleine Änderung', price: `${changePrices.small} CHF`, note: 'pauschal, z. B. Text, Bild, Öffnungszeiten' },
+  { label: 'Mittlere Änderung', price: `ab ${changePrices.medium} CHF`, note: 'z. B. neuer Abschnitt, neues Formularfeld' },
+  { label: 'Grössere Änderung', price: `${changePrices.hourly} CHF/h`, note: 'nach Offerte, z. B. neue Unterseite' },
+];
+---
+
+<section id="zahlung" class="section" aria-labelledby="zahlung-title">
+  <div class="container-x">
+    <SectionHeader
+      id="zahlung-title"
+      eyebrow="Zahlung und Änderungen"
+      title="Du zahlst erst, wenn du zufrieden bist."
+      lead="Kein Risiko für dich: Du siehst das Ergebnis zuerst. Und auch nach dem Launch ist klar geregelt, was Änderungen kosten."
+    />
+
+    <!-- Ablauf der Zahlung -->
+    <ol class="grid gap-4 md:grid-cols-3 md:gap-5">
+      {
+        steps.map((s, i) => (
+          <Reveal as="li" index={i} class="card relative p-7">
+            <span class="absolute top-7 right-7 font-display text-sm text-subtle tabular">0{i + 1}</span>
+            <Icon name={s.icon} size={26} class="text-accent" />
+            <h3 class="mt-6 text-2xl">{s.title}</h3>
+            <p class="mt-3 text-muted">{s.text}</p>
+          </Reveal>
+        ))
+      }
+    </ol>
+
+    <div class="mt-5 grid gap-4 lg:grid-cols-2 lg:gap-5">
+      <!-- Änderungen -->
+      <Reveal class="card p-7 sm:p-9">
+        <h3 class="text-3xl">Nicht zufrieden? Wir ändern es.</h3>
+        <p class="mt-4 text-muted">
+          Nach der Abgabe hast du <strong class="text-fg">{changePrices.freeChanges} Gratis-Änderungen innerhalb von {changePrices.freeDays} Tagen</strong>.
+          Eine Änderung ist ein klar abgegrenzter Wunsch, kein komplettes Redesign.
+        </p>
+        <dl class="mt-7 divide-y divide-white/8 border-y border-white/8">
+          {
+            changes.map((c) => (
+              <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
+                <dt>
+                  <span class="font-medium">{c.label}</span>
+                  <span class="block text-sm text-subtle">{c.note}</span>
+                </dt>
+                <dd class="font-display text-2xl font-semibold tabular">{c.price}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="mt-6 space-y-2.5 text-[0.9375rem] text-muted">
+          <li class="flex gap-2.5">
+            <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-accent" />
+            Anfragen über ein Formular, Bearbeitung innerhalb von {changePrices.responseDays} Werktagen.
+          </li>
+          <li class="flex gap-2.5">
+            <Icon name="info" size={18} class="mt-0.5 shrink-0 text-accent" />
+            Änderungen gibt es nur für Websites, die von Webron erstellt wurden.
+          </li>
+        </ul>
+        <Button href="/aenderung-anfragen/" variant="secondary" class="mt-8" icon="pen">Änderung anfragen</Button>
+      </Reveal>
+
+      <!-- Abos -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:gap-5">
+        {
+          carePlans.map((plan, i) => (
+            <Reveal index={i + 1} class="h-full">
+              <SpotlightCard as="article" class:list={['h-full p-7', i === 1 && 'border-accent/40']}>
+                <div class="flex h-full flex-col">
+                  <p class="text-sm font-medium text-accent">Abo für Hosting und Pflege</p>
+                  <h3 class="mt-2 text-3xl">{plan.name}</h3>
+                  <p class="mt-5 flex items-baseline gap-1.5">
+                    <span class="font-display text-5xl font-bold tracking-tight tabular">{plan.monthly}</span>
+                    <span class="text-muted">CHF / Monat</span>
+                  </p>
+                  <ul class="mt-6 flex-1 space-y-2.5 border-t border-white/8 pt-6">
+                    {plan.features.map((f) => (
+                      <li class="flex items-start gap-2.5 text-[0.9375rem]">
+                        <Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" strokeWidth={2.5} />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="mt-6 text-sm text-subtle">
+                    {i === 0
+                      ? 'Für alle, die sich um nichts kümmern wollen.'
+                      : 'Für alle, die regelmässig etwas anpassen und wissen wollen, wie die Seite läuft.'}
+                  </p>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

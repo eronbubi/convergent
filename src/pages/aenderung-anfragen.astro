@@ -1,0 +1,121 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import FormEnhancer from '../components/forms/FormEnhancer.astro';
+import { carePlans, changePrices } from '../data/pricing';
+
+const sizes = [
+  `Klein (${changePrices.small} CHF pauschal, z. B. Text, Bild, Öffnungszeiten)`,
+  `Mittel (ab ${changePrices.medium} CHF, z. B. neuer Abschnitt)`,
+  `Gross (${changePrices.hourly} CHF/h nach Offerte, z. B. neue Unterseite)`,
+  'Weiss nicht, bitte einschätzen',
+  `Gratis-Änderung (innerhalb von ${changePrices.freeDays} Tagen nach Abgabe)`,
+];
+---
+
+<PageLayout
+  title="Änderung anfragen"
+  description="Änderung an deiner Webron-Website anfragen. Bearbeitung innerhalb von 3 Werktagen, klare Preise ab 25 CHF."
+  heading="Änderung anfragen"
+  eyebrow="Für Webron-Kunden"
+  intro={`Beschreib kurz, was geändert werden soll. Wir melden uns innerhalb von ${changePrices.responseDays} Werktagen und erledigen es, oder schicken dir vorher eine Offerte.`}
+  breadcrumb="Änderung anfragen"
+  path="/aenderung-anfragen/"
+>
+  <section class="container-x grid gap-10 pb-24 lg:grid-cols-[1.2fr_0.8fr]">
+    <div class="card p-6 sm:p-9">
+      <form action="/api/contact" method="post" class="space-y-5" data-ajax-form>
+        <input type="hidden" name="type" value="aenderung" />
+        <input type="hidden" name="_ts" value="" />
+        <div class="hp-field" aria-hidden="true">
+          <label for="fax_alt">Bitte leer lassen</label>
+          <input id="fax_alt" name="fax_alt" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="a-name" class="field-label">Name</label>
+            <input id="a-name" name="name" type="text" autocomplete="name" required maxlength="120" class="field" />
+          </div>
+          <div>
+            <label for="a-email" class="field-label">E-Mail</label>
+            <input id="a-email" name="email" type="email" autocomplete="email" required maxlength="200" class="field" />
+          </div>
+        </div>
+        <div>
+          <label for="a-website" class="field-label">Adresse deiner Website</label>
+          <input id="a-website" name="website" type="text" inputmode="url" required placeholder="meinefirma.ch" maxlength="300" class="field" />
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="a-size" class="field-label">Umfang</label>
+            <select id="a-size" name="size" class="field" required>
+              {sizes.map((s, i) => <option value={s} selected={i === 3}>{s}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="a-plan" class="field-label">Abo</label>
+            <select id="a-plan" name="plan" class="field">
+              <option value="Kein Abo">Kein Abo</option>
+              {carePlans.map((c) => <option value={c.name}>{c.name} ({c.monthly} CHF/Monat)</option>)}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="a-message" class="field-label">Was soll geändert werden?</label>
+          <textarea
+            id="a-message"
+            name="message"
+            rows="6"
+            required
+            minlength="10"
+            maxlength="5000"
+            class="field resize-y"
+            placeholder="Auf welcher Seite, was genau, und gibt es neue Texte oder Bilder? Bilder kannst du nach unserer Antwort per E-Mail schicken."
+          ></textarea>
+        </div>
+        <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-sm text-subtle">
+            Mehr in der <a href="/datenschutz/" class="underline hover:text-fg">Datenschutzerklärung</a>.
+          </p>
+          <Button type="submit" size="lg" icon="arrowRight">Anfrage senden</Button>
+        </div>
+        <p data-form-status class="form-status min-h-6 text-sm" role="status"></p>
+      </form>
+      <div data-form-success hidden tabindex="-1" class="py-10 text-center outline-none">
+        <span class="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-accent text-accent-ink">
+          <Icon name="check" size={30} strokeWidth={3} />
+        </span>
+        <h2 class="mt-6 text-3xl">Anfrage ist angekommen.</h2>
+        <p class="mx-auto mt-3 max-w-sm text-muted">Wir melden uns innerhalb von {changePrices.responseDays} Werktagen.</p>
+      </div>
+    </div>
+
+    <aside class="space-y-5" aria-label="Preise für Änderungen">
+      <div class="card p-7">
+        <h2 class="text-2xl">So läuft es</h2>
+        <ul class="mt-5 space-y-3 text-[0.9375rem] text-muted">
+          <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" />{changePrices.freeChanges} Gratis-Änderungen innerhalb von {changePrices.freeDays} Tagen nach Abgabe</li>
+          <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" />Kleine Änderung: {changePrices.small} CHF pauschal</li>
+          <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" />Mittlere Änderung: ab {changePrices.medium} CHF</li>
+          <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" />Grössere Änderung: {changePrices.hourly} CHF/h nach Offerte</li>
+          <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" />Im Abo: Care 1, Care+ 3 kleine Änderungen pro Monat inklusive</li>
+        </ul>
+      </div>
+      <p class="rounded-2xl border border-white/10 p-5 text-sm text-subtle">
+        Änderungen gibt es nur für Websites, die von Webron erstellt wurden. Du hast eine andere Website? <a href="/#kontakt" class="text-fg underline">Schreib uns</a>, dann schauen wir, was möglich ist.
+      </p>
+    </aside>
+  </section>
+  <FormEnhancer />
+</PageLayout>
+
+<style>
+  .form-status[data-state='error'] {
+    color: var(--color-danger);
+  }
+  .form-status[data-state='ok'] {
+    color: var(--color-accent);
+  }
+</style>

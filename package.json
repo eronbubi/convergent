@@ -1,0 +1,31 @@
+{
+  "name": "webron-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website von Webron – Webdesign-Studio aus dem Thurgau",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "node scripts/serve.mjs",
+    "check": "astro check",
+    "measure": "node scripts/measure.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vercel": "^12.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.7.0",
+    "typescript": "^6.0.3"
+  }
+}

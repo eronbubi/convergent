@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Proof from '../components/sections/Proof.astro';
+import Benefits from '../components/sections/Benefits.astro';
+import RoiCalculator from '../components/sections/RoiCalculator.astro';
+import Services from '../components/sections/Services.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import PaymentTerms from '../components/sections/PaymentTerms.astro';
+import Extras from '../components/sections/Extras.astro';
+import WebsiteCheck from '../components/sections/WebsiteCheck.astro';
+import Process from '../components/sections/Process.astro';
+import References from '../components/sections/References.astro';
+import Faq from '../components/sections/Faq.astro';
+import Contact from '../components/sections/Contact.astro';
+import { faq } from '../data/faq';
+import { faqGraph, graph, organizationGraph, servicesGraph } from '../lib/schema';
+
+const base = Astro.site ?? Astro.url;
+const jsonLd = graph(organizationGraph(base), servicesGraph(base), faqGraph(faq, base));
+---
+
+<BaseLayout
+  title="Webdesign Thurgau: Website erstellen lassen ab 750 CHF | Webron"
+  description="Webron baut schnelle, SEO-optimierte Websites für KMU, Handwerker und Privatpersonen im Thurgau und in der ganzen Schweiz. Fixpreis ab 750 CHF, Zahlung erst nach Abnahme."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Proof />
+  <Benefits />
+  <RoiCalculator />
+  <Services />
+  <Pricing />
+  <PaymentTerms />
+  <Extras />
+  <WebsiteCheck />
+  <Process />
+  <References />
+  <Faq />
+  <Contact />
+</BaseLayout>

@@ -1,0 +1,168 @@
+---
+import { site, whatsappLink } from '../../data/site';
+import { packages } from '../../data/pricing';
+import Reveal from '../motion/Reveal.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import FormEnhancer from '../forms/FormEnhancer.astro';
+
+const topics = [
+  ...packages.map((p) => `Paket ${p.name}`),
+  'Lokales SEO / Google Business Profil',
+  'Hosting und Wartung (Care-Abo)',
+  'Website-Check besprechen',
+  'Noch unklar, ich brauche Beratung',
+];
+---
+
+<section id="kontakt" class="section relative overflow-hidden" aria-labelledby="kontakt-title">
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-[radial-gradient(60%_60%_at_50%_100%,rgb(212_255_58/0.1),transparent)]" aria-hidden="true"></div>
+  <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <div>
+      <Reveal effect="fade"><p class="eyebrow">Kontakt</p></Reveal>
+      <Reveal effect="blur" delay={80}>
+        <h2 id="kontakt-title" class="h-section mt-5">Lass uns über deine Website reden.</h2>
+      </Reveal>
+      <Reveal delay={160}>
+        <p class="lead mt-6">
+          Das Erstgespräch ist gratis und unverbindlich. Du erfährst, was für dich sinnvoll ist, was es kostet und wie
+          lange es dauert. Danach entscheidest du in Ruhe.
+        </p>
+      </Reveal>
+
+      <Reveal delay={220} class="card mt-10 flex items-center gap-5 p-6">
+        <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-600 font-display text-xl font-bold text-accent-ink" aria-hidden="true">EG</span>
+        <div>
+          <p class="font-display text-xl font-semibold">{site.founder}</p>
+          <p class="text-[0.9375rem] text-muted">Gründer von Webron. Dein direkter Ansprechpartner, vom Gespräch bis zum Launch.</p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={280} class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+        <a
+          href={whatsappLink()}
+          rel="noopener"
+          class="inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#25d366] px-6 font-semibold text-[#06210f] transition-[filter] hover:brightness-110"
+        >
+          <Icon name="whatsapp" size={22} class="shrink-0" />
+          Per WhatsApp schreiben
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full border border-white/14 px-6 font-semibold transition-colors hover:border-white/30"
+        >
+          <Icon name="mail" size={20} class="shrink-0" />
+          {site.email}
+        </a>
+      </Reveal>
+    </div>
+
+    <Reveal effect="up" delay={120}>
+      <div class="card p-6 sm:p-9">
+        <form
+          id="contact-form"
+          action="/api/contact"
+          method="post"
+          class="space-y-5"
+          data-ajax-form
+          aria-describedby="contact-privacy"
+        >
+          <input type="hidden" name="type" value="kontakt" />
+          <input type="hidden" name="_ts" value="" />
+          <div class="hp-field" aria-hidden="true">
+            <label for="fax_alt">Bitte leer lassen</label>
+            <input id="fax_alt" name="fax_alt" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="c-name" class="field-label">Name</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120" class="field" />
+            </div>
+            <div>
+              <label for="c-email" class="field-label">E-Mail</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" class="field" />
+            </div>
+          </div>
+          <div>
+            <label for="c-topic" class="field-label">Worum geht es? <span class="font-normal text-subtle">(optional)</span></label>
+            <select id="c-topic" name="topic" class="field">
+              <option value="">Bitte wählen</option>
+              {topics.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="c-message" class="field-label">Nachricht</label>
+            <textarea
+              id="c-message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+              maxlength="5000"
+              class="field resize-y"
+              placeholder="Was machst du, und was soll deine Website können? Gerne auch mit Link zu deiner aktuellen Seite."
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <p id="contact-privacy" class="text-sm text-subtle">
+              Deine Angaben nutzen wir nur, um dir zu antworten. Mehr in der <a href="/datenschutz/" class="underline hover:text-fg">Datenschutzerklärung</a>.
+            </p>
+            <Button type="submit" size="lg" class="shrink-0" icon="arrowRight" magnetic>Anfrage senden</Button>
+          </div>
+          <p data-form-status class="form-status min-h-6 text-sm" role="status"></p>
+        </form>
+
+        <div data-form-success hidden tabindex="-1" class="py-10 text-center outline-none">
+          <span class="success-check mx-auto inline-flex size-16 items-center justify-center rounded-full bg-accent text-accent-ink">
+            <Icon name="check" size={30} strokeWidth={3} />
+          </span>
+          <h3 class="mt-6 text-3xl">Danke für deine Nachricht!</h3>
+          <p class="mx-auto mt-3 max-w-sm text-muted">Wir melden uns innerhalb von 1 bis 2 Werktagen bei dir. Meist schneller.</p>
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<FormEnhancer />
+
+<style>
+  .form-status[data-state='error'] {
+    color: var(--color-danger);
+  }
+  .form-status[data-state='ok'] {
+    color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-form-success]:not([hidden]) .success-check {
+      animation: pop 0.7s var(--ease-spring) both;
+    }
+  }
+  @keyframes pop {
+    from {
+      scale: 0;
+    }
+  }
+</style>
+
+<script>
+  // Vorbefüllen aus Paketen, ROI-Rechner und Website-Check
+  window.addEventListener('webron:prefill', (e) => {
+    const { topic, message } = (e as CustomEvent<{ topic?: string; message?: string }>).detail ?? {};
+    const select = document.getElementById('c-topic') as HTMLSelectElement | null;
+    const textarea = document.getElementById('c-message') as HTMLTextAreaElement | null;
+    if (select && topic) {
+      const option = Array.from(select.options).find((o) => o.value && topic.startsWith(o.value));
+      if (option) select.value = option.value;
+      // Details, die nicht ins Auswahlfeld passen (z. B. "mit Care+"), in die Nachricht übernehmen
+      if (textarea && !textarea.value && (!option || option.value !== topic)) {
+        textarea.value = `Ich interessiere mich für: ${topic}.\n\n`;
+      }
+    }
+    if (textarea && message && !textarea.value.includes(message.trim())) {
+      textarea.value = message + textarea.value;
+    }
+  });
+</script>

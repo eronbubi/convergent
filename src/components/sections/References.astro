@@ -1,0 +1,117 @@
+---
+/**
+ * Referenzen. Solange `projects` leer ist, werden ehrliche Platzhalter angezeigt.
+ * Projekt hinzufügen: Screenshot nach src/assets/references/ legen und unten eintragen:
+ *
+ * import kundeA from '../../assets/references/kunde-a.jpg';
+ * { name: 'Schreinerei Muster', category: 'Handwerk · Standard', url: 'https://…', image: kundeA,
+ *   result: 'Was das Projekt gebracht hat (nur echte, belegbare Aussagen)' }
+ *
+ * Bilder werden automatisch als AVIF/WebP in passenden Grössen ausgeliefert (ResponsiveImage).
+ */
+import type { ImageMetadata } from 'astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import ResponsiveImage from '../ui/ResponsiveImage.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+interface Project {
+  name: string;
+  category: string;
+  url?: string;
+  image: ImageMetadata;
+  result?: string;
+}
+
+const projects: Project[] = [];
+const placeholders = ['Dein Projekt?', 'Platz für Projekt 2', 'Platz für Projekt 3'];
+---
+
+<section id="referenzen" class="section" aria-labelledby="referenzen-title">
+  <div class="container-x">
+    <SectionHeader
+      id="referenzen-title"
+      eyebrow="Referenzen"
+      title="Hier entstehen gerade die ersten Projekte."
+      lead="Webron ist neu, und wir erfinden keine Kunden oder Bewertungen. Sobald Projekte live sind, findest du sie hier, mit echten Ergebnissen."
+    />
+
+    {
+      projects.length > 0 ? (
+        <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
+            <Reveal as="li" index={i} class="group card overflow-hidden">
+              <ResponsiveImage
+                src={p.image}
+                alt={`Website von ${p.name}`}
+                widths={[400, 800, 1200]}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <div class="p-6">
+                <p class="text-sm text-accent">{p.category}</p>
+                <h3 class="mt-1 text-2xl">{p.name}</h3>
+                {p.result && <p class="mt-3 text-muted">{p.result}</p>}
+                {p.url && (
+                  <a href={p.url} rel="noopener" class="mt-4 inline-flex items-center gap-1.5 font-medium hover:text-accent">
+                    Website ansehen <Icon name="arrowUpRight" size={16} />
+                  </a>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      ) : (
+        <ul class="grid gap-5 md:grid-cols-3">
+          {placeholders.map((label, i) => (
+            <Reveal as="li" index={i} effect="scale" class="ref-placeholder relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] border border-dashed border-white/15 p-6">
+              <div class="ref-lines absolute inset-x-6 top-6 space-y-2.5" aria-hidden="true">
+                <span class="block h-2.5 w-1/3 rounded-full bg-white/8" />
+                <span class="block h-8 w-3/4 rounded-lg bg-white/6" />
+                <span class="block h-2.5 w-2/3 rounded-full bg-white/6" />
+                <span class="block h-2.5 w-1/2 rounded-full bg-white/6" />
+              </div>
+              <p class="relative font-display text-xl font-semibold">{label}</p>
+              <p class="relative mt-1 text-sm text-subtle">{i === 0 ? 'Werde eines der ersten Projekte.' : 'Folgt bald'}</p>
+            </Reveal>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      projects.length === 0 && (
+        <Reveal class="mt-8 flex flex-col gap-5 rounded-[var(--radius-card)] border border-accent/25 bg-accent/[0.04] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <p class="max-w-2xl">
+            <strong class="font-semibold">Was du davon hast:</strong>{' '}
+            <span class="text-muted">
+              Als eines der ersten Projekte bekommst du besonders viel Aufmerksamkeit. Und den Beweis, was wir können,
+              siehst du schon jetzt: auf dieser Seite.
+            </span>
+          </p>
+          <Button href="#kontakt" class="shrink-0" data-prefill="Referenzprojekt">Projekt anfragen</Button>
+        </Reveal>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .ref-placeholder {
+    background:
+      radial-gradient(80% 60% at 80% 0%, rgb(212 255 58 / 0.06), transparent 60%),
+      rgb(255 255 255 / 0.015);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ref-lines span {
+      transition: translate 0.6s var(--ease-out-expo);
+    }
+    .ref-placeholder:hover .ref-lines span:nth-child(2) {
+      translate: 0.5rem 0;
+    }
+    .ref-placeholder:hover .ref-lines span:nth-child(3) {
+      translate: 1rem 0;
+    }
+  }
+</style>

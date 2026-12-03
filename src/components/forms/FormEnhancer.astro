@@ -1,0 +1,54 @@
+---
+/**
+ * Progressive Enhancement für alle Formulare mit [data-ajax-form]:
+ * - setzt den Zeitstempel für die Spam-Zeitfalle
+ * - sendet per fetch und zeigt das Ergebnis direkt im Formular
+ * Ohne JavaScript funktioniert das Formular trotzdem (klassischer POST + Weiterleitung).
+ */
+---
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-ajax-form]').forEach((form) => {
+    const ts = form.querySelector<HTMLInputElement>('input[name="_ts"]');
+    if (ts) ts.value = String(Date.now());
+
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const success = form.parentElement?.querySelector<HTMLElement>('[data-form-success]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (button) button.disabled = true;
+      if (status) {
+        status.textContent = 'Wird gesendet …';
+        status.dataset.state = 'pending';
+      }
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Senden fehlgeschlagen.');
+        form.reset();
+        if (success) {
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+        } else if (status) {
+          status.textContent = 'Danke! Wir melden uns innerhalb von 1 bis 2 Werktagen.';
+          status.dataset.state = 'ok';
+        }
+      } catch (err) {
+        if (status) {
+          status.textContent = err instanceof Error ? err.message : 'Senden fehlgeschlagen.';
+          status.dataset.state = 'error';
+        }
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>

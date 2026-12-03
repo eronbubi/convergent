@@ -1,0 +1,53 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const extras: { icon: IconName; title: string; text: string; gain: string }[] = [
+  {
+    icon: 'mapPin',
+    title: 'Google Business Profil',
+    text: 'Wir richten dein Profil ein oder bringen es auf Vordermann: Kategorien, Öffnungszeiten, Fotos, Leistungen.',
+    gain: 'Du erscheinst auf Google Maps und in der lokalen Suche.',
+  },
+  {
+    icon: 'chart',
+    title: 'Statistik ohne Cookie-Banner',
+    text: 'Datenschutzfreundliche Statistik mit Plausible oder Umami. Keine Cookies, keine Weitergabe an Google.',
+    gain: 'Du siehst, was funktioniert, und deine Besucher bleiben anonym.',
+  },
+  {
+    icon: 'video',
+    title: 'Einführung in deine Seite',
+    text: 'Zum Schluss zeigen wir dir per Video oder Call, wie alles funktioniert und was du selbst anpassen kannst.',
+    gain: 'Du weisst genau, was du hast, und bist nicht auf uns angewiesen.',
+  },
+];
+---
+
+<section id="extras" class="section pt-0" aria-labelledby="extras-title">
+  <div class="container-x">
+    <div class="card overflow-hidden p-7 sm:p-10 lg:p-14">
+      <SectionHeader
+        id="extras-title"
+        eyebrow="Mehrwert-Extras"
+        title="Die Extras, die den Unterschied machen."
+        class="mb-10! md:mb-10!"
+      />
+      <ul class="grid gap-10 md:grid-cols-3 md:gap-8">
+        {
+          extras.map((e, i) => (
+            <Reveal as="li" index={i} effect="blur">
+              <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-ink">
+                <Icon name={e.icon} size={24} strokeWidth={2} />
+              </span>
+              <h3 class="mt-6 text-2xl">{e.title}</h3>
+              <p class="mt-3 text-muted">{e.text}</p>
+              <p class="mt-4 text-[0.9375rem] font-medium text-fg">{e.gain}</p>
+            </Reveal>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

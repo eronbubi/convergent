@@ -1,0 +1,12 @@
+---
+/**
+ * Einmal im Layout einbinden. Lädt das Motion-Runtime als kleines, verzögertes Modul.
+ * Das Inline-Skript im <head> (siehe BaseLayout) setzt die Klasse "js" und sorgt mit einem
+ * Sicherheitsnetz dafür, dass Inhalte nie unsichtbar bleiben, falls das Modul nicht lädt.
+ */
+---
+
+<script>
+  import { initMotion } from './motion';
+  initMotion();
+</script>

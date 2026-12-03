@@ -1,0 +1,128 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { site } from '../data/site';
+
+const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
+---
+
+<PageLayout
+  title="Datenschutzerklärung"
+  description="Datenschutzerklärung von Webron nach dem Schweizer Datenschutzgesetz (DSG): welche Daten wir bearbeiten, wofür und welche Rechte du hast."
+  heading="Datenschutzerklärung"
+  breadcrumb="Datenschutz"
+  path="/datenschutz/"
+>
+  <section class="container-x pb-24">
+    <div class="prose-legal">
+      <p class="rounded-2xl border border-accent/30 bg-accent/5 p-4 text-sm text-fg">
+        Platzhalter-Vorlage nach dem revidierten Schweizer Datenschutzgesetz (DSG). Bitte vor dem Livegang prüfen,
+        an die tatsächlich verwendeten Dienste anpassen und im Zweifel rechtlich prüfen lassen.
+      </p>
+      <p>Stand: {updated}</p>
+
+      <h2>1. Verantwortliche Stelle</h2>
+      <p>
+        Verantwortlich für die Bearbeitung von Personendaten auf dieser Website ist:<br />
+        {site.legalName}, {site.address.street}, {site.address.zip}
+        {site.address.city}, Schweiz<br />
+        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+
+      <h2>2. Grundsatz</h2>
+      <p>
+        Wir bearbeiten Personendaten nur, soweit es für den Betrieb dieser Website, die Beantwortung deiner Anfragen
+        und die Erbringung unserer Leistungen nötig ist. Wir verkaufen keine Daten und verwenden keine Werbe-Tracker.
+        Diese Website setzt keine Cookies.
+      </p>
+
+      <h2>3. Hosting und Server-Logdateien</h2>
+      <p>
+        Diese Website wird bei Vercel Inc. (USA) gehostet und über deren weltweites Netzwerk ausgeliefert. Beim Aufruf
+        der Website werden technisch notwendige Daten verarbeitet, zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene
+        Seite, Browser und Betriebssystem. Diese Daten dienen der sicheren und stabilen Auslieferung der Website und
+        werden nicht mit anderen Daten zusammengeführt.
+      </p>
+      <p>
+        Dabei können Daten in die USA übermittelt werden. Die Übermittlung erfolgt gestützt auf das Swiss-U.S. Data
+        Privacy Framework beziehungsweise die Standardvertragsklauseln der EU-Kommission mit den von der Schweiz
+        anerkannten Anpassungen. [Bitte prüfen und mit dem tatsächlichen Hosting-Anbieter abgleichen.]
+      </p>
+
+      <h2>4. Kontaktformular, E-Mail und Änderungsanfragen</h2>
+      <p>
+        Wenn du uns über das Formular, per E-Mail oder WhatsApp kontaktierst, bearbeiten wir die Angaben, die du uns
+        mitteilst (z. B. Name, E-Mail-Adresse, Nachricht, Website-Adresse), um deine Anfrage zu beantworten und
+        gegebenenfalls einen Auftrag abzuwickeln.
+      </p>
+      <p>
+        Formularnachrichten werden über den E-Mail-Dienst Resend (Resend Inc., USA) an uns zugestellt. [Anpassen, falls
+        ein anderer Dienst verwendet wird.] Zum Schutz vor Spam nutzen wir ein unsichtbares Prüffeld und eine Zeitprüfung.
+        Google reCAPTCHA oder ähnliche Dienste setzen wir nicht ein.
+      </p>
+      <p>
+        Wir bewahren Anfragen so lange auf, wie es für die Bearbeitung nötig ist oder gesetzliche Aufbewahrungspflichten
+        bestehen (z. B. 10 Jahre für Geschäftsunterlagen).
+      </p>
+
+      <h2>5. WhatsApp</h2>
+      <p>
+        Wenn du uns über WhatsApp schreibst, gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (Meta Platforms
+        Ireland Ltd.). Nutze bitte einen anderen Kanal, wenn du das nicht möchtest. Der WhatsApp-Link auf dieser Website
+        lädt keine Inhalte von WhatsApp, solange du ihn nicht anklickst.
+      </p>
+
+      <h2>6. Gratis Website-Check</h2>
+      <p>
+        Wenn du den Website-Check nutzt, übermitteln wir die eingegebene Website-Adresse an die Google PageSpeed Insights
+        API (Google LLC, USA), die die Seite analysiert. Deine IP-Adresse wird dabei nicht an Google weitergegeben. Wir
+        speichern weder die Adresse noch das Ergebnis. Zum Schutz vor Missbrauch wird deine IP-Adresse kurzzeitig (max.
+        15 Minuten) im Arbeitsspeicher gezählt.
+      </p>
+
+      <h2>7. ROI-Rechner und Live-Messung</h2>
+      <p>
+        Der ROI-Rechner und die Live-Messung der Ladezeit laufen vollständig in deinem Browser. Es werden keine Eingaben
+        oder Messwerte an uns oder Dritte übertragen.
+      </p>
+
+      <h2>8. Statistik</h2>
+      <p>
+        [Falls aktiviert:] Wir verwenden die datenschutzfreundliche Statistiklösung [Plausible Analytics / Umami]. Dabei
+        werden keine Cookies gesetzt und keine personenbezogenen Profile erstellt. IP-Adressen werden nur anonymisiert
+        verarbeitet. [Sonst diesen Abschnitt entfernen.]
+      </p>
+
+      <h2>9. Schriften und externe Inhalte</h2>
+      <p>
+        Alle Schriften werden von unserem eigenen Server geladen. Es werden keine Inhalte von Google Fonts oder anderen
+        Drittanbietern eingebunden.
+      </p>
+
+      <h2>10. Deine Rechte</h2>
+      <p>Du hast im Rahmen des DSG insbesondere folgende Rechte:</p>
+      <ul>
+        <li>Auskunft darüber, welche Personendaten wir über dich bearbeiten</li>
+        <li>Berichtigung unrichtiger Daten</li>
+        <li>Löschung oder Einschränkung der Bearbeitung, soweit keine Aufbewahrungspflicht besteht</li>
+        <li>Herausgabe oder Übertragung deiner Daten</li>
+        <li>Widerspruch gegen die Bearbeitung</li>
+      </ul>
+      <p>
+        Schreib uns dafür an <a href={`mailto:${site.email}`}>{site.email}</a>. Du kannst dich zudem beim Eidgenössischen
+        Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.
+      </p>
+
+      <h2>11. Datensicherheit</h2>
+      <p>
+        Diese Website wird ausschliesslich verschlüsselt über HTTPS ausgeliefert. Wir treffen angemessene technische und
+        organisatorische Massnahmen, um deine Daten vor Verlust und unberechtigtem Zugriff zu schützen.
+      </p>
+
+      <h2>12. Änderungen</h2>
+      <p>
+        Wir können diese Datenschutzerklärung jederzeit anpassen. Es gilt die jeweils aktuelle, auf dieser Seite
+        veröffentlichte Fassung.
+      </p>
+    </div>
+  </section>
+</PageLayout>

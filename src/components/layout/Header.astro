@@ -1,0 +1,151 @@
+---
+import { mainNav } from '../../data/site';
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
+  <div class="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
+    <a href="/" class="rounded-lg" aria-label="Webron – zur Startseite">
+      <Logo />
+    </a>
+
+    <nav aria-label="Hauptnavigation" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="nav-link rounded-full px-3.5 py-2 text-[0.9375rem] text-muted transition-colors hover:text-fg"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <span class="hidden sm:block"><Button href="/#kontakt" icon="arrowRight">Gratis Erstgespräch</Button></span>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-fg lg:hidden"
+        popovertarget="mobile-nav"
+        aria-label="Menü öffnen"
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" popover class="mobile-nav">
+  <div class="container-x flex h-[var(--header-h)] items-center justify-between">
+    <Logo />
+    <button
+      type="button"
+      class="inline-flex size-11 items-center justify-center rounded-full border border-white/12"
+      popovertarget="mobile-nav"
+      popovertargetaction="hide"
+      aria-label="Menü schliessen"
+    >
+      <Icon name="close" size={22} />
+    </button>
+  </div>
+  <nav aria-label="Mobile Navigation" class="container-x mt-8">
+    <ul class="flex flex-col">
+      {
+        mainNav.map((item, i) => (
+          <li class="mobile-nav-item border-b border-white/8" style={`--i:${i}`}>
+            <a href={item.href} class="flex items-center justify-between py-4 font-display text-3xl font-semibold">
+              {item.label}
+              <Icon name="arrowUpRight" size={22} class="text-accent" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mobile-nav-item mt-10" style={`--i:${mainNav.length}`}>
+      <Button href="/#kontakt" size="lg" class="w-full">Gratis Erstgespräch</Button>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    transition:
+      background-color 0.35s,
+      border-color 0.35s,
+      backdrop-filter 0.35s;
+    border-bottom: 1px solid transparent;
+  }
+  :global(html[data-scrolled]) .site-header {
+    background: rgb(7 8 10 / 0.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom-color: rgb(255 255 255 / 0.07);
+  }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-ink-950);
+    color: var(--color-fg);
+    overflow-y: auto;
+  }
+  .mobile-nav::backdrop {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-nav {
+      opacity: 0;
+      transition:
+        opacity 0.3s,
+        display 0.3s allow-discrete,
+        overlay 0.3s allow-discrete;
+    }
+    .mobile-nav:popover-open {
+      opacity: 1;
+    }
+    @starting-style {
+      .mobile-nav:popover-open {
+        opacity: 0;
+      }
+    }
+    .mobile-nav:popover-open .mobile-nav-item {
+      animation: nav-in 0.6s var(--ease-out-expo) both;
+      animation-delay: calc(80ms + var(--i) * 50ms);
+    }
+  }
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+</style>
+
+<script>
+  // Header bekommt Hintergrund, sobald gescrollt wird
+  const root = document.documentElement;
+  const update = () => root.toggleAttribute('data-scrolled', window.scrollY > 8);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+
+  // Mobile-Menü nach Klick auf einen Link schliessen
+  const nav = document.getElementById('mobile-nav');
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) nav.hidePopover?.();
+  });
+</script>

@@ -1,0 +1,69 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import SpotlightCard from '../motion/SpotlightCard.astro';
+import Reveal from '../motion/Reveal.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const benefits: { icon: IconName; title: string; text: string; gain: string }[] = [
+  {
+    icon: 'shield',
+    title: 'Vertrauen',
+    text: 'Bevor dich jemand anruft, schaut er dich online an. Mit einer sauberen Website wirkst du seriös, ohne wirst du schnell übersprungen.',
+    gain: 'Interessenten trauen dir mehr zu und melden sich eher.',
+  },
+  {
+    icon: 'search',
+    title: 'Gefunden werden',
+    text: 'Deine Kunden suchen bei Google und auf Google Maps, nicht im Telefonbuch. Wir sorgen dafür, dass Google versteht, was du machst und wo.',
+    gain: 'Mehr Menschen aus deiner Region finden dich.',
+  },
+  {
+    icon: 'clock',
+    title: 'Weniger Aufwand',
+    text: 'Öffnungszeiten, Leistungen, Preise, Anfahrt: Alles steht online. Kunden finden ihre Antworten selbst, und Anfragen kommen geordnet per Formular.',
+    gain: 'Weniger Telefonate mit immer gleichen Fragen.',
+  },
+  {
+    icon: 'key',
+    title: 'Gehört dir',
+    text: 'Keine Miete wie bei Baukästen mit Monatsgebühren. Du zahlst einmal und bekommst den Code. Ein Abo für Hosting und Pflege ist freiwillig.',
+    gain: 'Keine Abhängigkeit, keine Kosten, die jedes Jahr steigen.',
+  },
+];
+---
+
+<section id="nutzen" class="section" aria-labelledby="nutzen-title">
+  <div class="container-x">
+    <SectionHeader
+      id="nutzen-title"
+      eyebrow="Was du davon hast"
+      title="Eine Website ist kein Selbstzweck."
+      lead="Sie soll dir Kunden bringen und Arbeit abnehmen. Darum geht es bei jeder Seite, die wir bauen."
+    />
+
+    <div class="grid gap-4 sm:grid-cols-2 md:gap-5">
+      {
+        benefits.map((b, i) => (
+          <Reveal index={i} stagger={100} class="h-full">
+            <SpotlightCard as="article" class="h-full p-7 sm:p-9">
+              <div class="flex h-full flex-col">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-accent/10 text-accent ring-1 ring-accent/25">
+                    <Icon name={b.icon} size={24} />
+                  </span>
+                  <span class="font-display text-sm text-subtle tabular">0{i + 1}</span>
+                </div>
+                <h3 class="mt-8 text-3xl sm:text-4xl">{b.title}</h3>
+                <p class="mt-4 flex-1 text-muted">{b.text}</p>
+                <p class="mt-7 flex items-start gap-3 border-t border-white/8 pt-5 font-medium text-fg">
+                  <Icon name="arrowRight" size={18} class="mt-1 shrink-0 text-accent" />
+                  {b.gain}
+                </p>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+</section>

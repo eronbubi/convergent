@@ -1,0 +1,249 @@
+---
+/**
+ * "Diese Seite ist unser Beispiel"
+ * Zwei Quellen, beide echt:
+ *  1. Lighthouse-Messung (src/data/metrics.json, erzeugt mit `npm run measure`)
+ *  2. Live-Messung im Browser des Besuchers (Performance API)
+ * Solange keine Lighthouse-Messung vorliegt, werden keine Scores angezeigt.
+ */
+import metricsJson from '../../data/metrics.json';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import CountUp from '../motion/CountUp.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+interface Metrics {
+  measured: boolean;
+  date?: string;
+  url?: string;
+  tool?: string;
+  formFactor?: string;
+  scores?: { performance: number; accessibility: number; bestPractices: number; seo: number };
+  metrics?: { fcp: number; lcp: number; tbt: number; cls: number; speedIndex: number };
+  weight?: { totalBytes: number; requests: number };
+  runs?: number;
+}
+const m = metricsJson as Metrics;
+
+const scores = m.scores
+  ? [
+      { label: 'Performance', value: m.scores.performance },
+      { label: 'Barrierefreiheit', value: m.scores.accessibility },
+      { label: 'Best Practices', value: m.scores.bestPractices },
+      { label: 'SEO', value: m.scores.seo },
+    ]
+  : [];
+
+const dateLabel = m.date
+  ? new Intl.DateTimeFormat('de-CH', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date(m.date))
+  : '';
+const kb = m.weight ? Math.round(m.weight.totalBytes / 1024) : 0;
+const lcpSeconds = m.metrics ? m.metrics.lcp / 1000 : 0;
+const siteUrl = (Astro.site ?? Astro.url).toString();
+const psiUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(siteUrl)}`;
+
+const C = 2 * Math.PI * 42; // Kreisumfang für die Score-Ringe
+---
+
+<section id="beweis" class="section" aria-labelledby="beweis-title">
+  <div class="container-x">
+    <SectionHeader
+      id="beweis-title"
+      eyebrow="Beweis statt Versprechen"
+      title="Diese Seite ist unser&nbsp;Beispiel."
+      lead="Schnell, sauber, gut auffindbar: Das versprechen viele. Wir zeigen es dir an der Seite, auf der du gerade bist. Alle Werte sind echt gemessen, nichts geschönt."
+    />
+
+    {
+      m.measured && m.scores ? (
+        <>
+          <ul class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5" aria-label="Lighthouse-Scores dieser Website">
+            {scores.map((s, i) => (
+              <Reveal as="li" effect="scale" index={i} class="card flex flex-col items-center px-4 py-8 text-center">
+                <div class="score-ring relative size-28 sm:size-32" style={`--score:${s.value}`}>
+                  <svg viewBox="0 0 100 100" class="size-full -rotate-90" aria-hidden="true">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(255 255 255 / 0.08)" stroke-width="7" />
+                    <circle
+                      class="score-arc"
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      fill="none"
+                      stroke="var(--color-accent)"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      stroke-dasharray={C.toFixed(2)}
+                      style={`--dash:${(C * (1 - s.value / 100)).toFixed(2)};--c:${C.toFixed(2)}`}
+                    />
+                  </svg>
+                  <span class="absolute inset-0 flex items-center justify-center font-display text-4xl font-bold">
+                    <CountUp to={s.value} />
+                  </span>
+                </div>
+                <span class="mt-4 font-medium">{s.label}</span>
+              </Reveal>
+            ))}
+          </ul>
+
+          <div class="mt-5 grid gap-4 md:grid-cols-3 md:gap-5">
+            <Reveal class="card p-7" index={0}>
+              <Icon name="zap" size={22} class="text-accent" />
+              <p class="mt-5 text-sm text-muted">Ladezeit (Largest Contentful Paint)</p>
+              <p class="mt-1 font-display text-5xl font-semibold tracking-tight">
+                <CountUp to={lcpSeconds} decimals={1} suffix=" s" />
+              </p>
+              <p class="mt-3 text-sm text-subtle">
+                Bis der Hauptinhalt sichtbar ist, gemessen auf einem simulierten Mittelklasse-Handy mit langsamer
+                4G-Verbindung.
+              </p>
+            </Reveal>
+            <Reveal class="card p-7" index={1}>
+              <Icon name="feather" size={22} class="text-accent" />
+              <p class="mt-5 text-sm text-muted">Seitengewicht der Startseite</p>
+              <p class="mt-1 font-display text-5xl font-semibold tracking-tight">
+                <CountUp to={kb} suffix=" KB" />
+              </p>
+              <p class="mt-3 text-sm text-subtle">
+                Inklusive Schriften, Code und Grafiken, verteilt auf {m.weight?.requests} Dateien. Ein einziges
+                Handyfoto ist oft grösser.
+              </p>
+            </Reveal>
+            <Reveal class="card p-7" index={2}>
+              <Icon name="gauge" size={22} class="text-accent" />
+              <p class="mt-5 text-sm text-muted">Bei dir gerade gemessen</p>
+              <dl class="mt-2 space-y-2">
+                <div class="flex items-baseline justify-between gap-4 border-b border-white/8 pb-2">
+                  <dt class="text-muted">Sichtbar nach</dt>
+                  <dd class="font-display text-2xl font-semibold tabular" data-live="lcp">–</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 border-b border-white/8 pb-2">
+                  <dt class="text-muted">Komplett geladen</dt>
+                  <dd class="font-display text-2xl font-semibold tabular" data-live="load">–</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <dt class="text-muted">Übertragen</dt>
+                  <dd class="font-display text-2xl font-semibold tabular" data-live="bytes">–</dd>
+                </div>
+              </dl>
+              <p class="mt-3 text-sm text-subtle" data-live="note">
+                Gemessen mit der Performance-Schnittstelle deines Browsers.
+              </p>
+            </Reveal>
+          </div>
+
+          <Reveal effect="fade" class="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <p class="max-w-2xl text-sm text-subtle">
+              Lighthouse-Messung vom {dateLabel} mit {m.tool}, Einstellung «{m.formFactor}», Median aus {m.runs}
+              Durchläufen. Gemessen: {m.url}. Werte schwanken je nach Gerät und Netz leicht. Prüf es ruhig selbst nach.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <Button href={psiUrl} variant="secondary" icon="arrowUpRight" rel="noopener" target="_blank">
+                Bei Google PageSpeed prüfen
+              </Button>
+            </div>
+          </Reveal>
+        </>
+      ) : (
+        <div class="card p-8">
+          <p class="text-muted">
+            Die Lighthouse-Messung wird nach dem Deployment mit <code>npm run measure</code> erstellt. Bis dahin
+            siehst du hier die Live-Werte aus deinem Browser:
+          </p>
+          <dl class="mt-6 grid gap-6 sm:grid-cols-3">
+            <div>
+              <dt class="text-sm text-muted">Sichtbar nach</dt>
+              <dd class="font-display text-3xl font-semibold tabular" data-live="lcp">–</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-muted">Komplett geladen</dt>
+              <dd class="font-display text-3xl font-semibold tabular" data-live="load">–</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-muted">Übertragen</dt>
+              <dd class="font-display text-3xl font-semibold tabular" data-live="bytes">–</dd>
+            </div>
+          </dl>
+          <p class="mt-4 text-sm text-subtle" data-live="note" />
+        </div>
+      )
+    }
+
+    <Reveal class="mt-16 grid gap-6 border-t border-white/8 pt-10 md:grid-cols-3">
+      <p class="font-display text-2xl leading-tight font-semibold tracking-tight md:col-span-1">Was du davon hast:</p>
+      <p class="text-muted md:col-span-2">
+        Jede Sekunde Ladezeit kostet Besucher, gerade auf dem Handy. Eine schnelle Seite hält Interessenten bei der
+        Stange, wird von Google bevorzugt und wirkt einfach professionell. Deine Website bekommt dieselbe Technik wie
+        diese hier.
+      </p>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .score-arc {
+    stroke-dashoffset: var(--dash);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) [data-reveal] .score-arc {
+      stroke-dashoffset: var(--c);
+      transition: stroke-dashoffset 1.8s var(--ease-out-expo) 0.2s;
+    }
+    :global(html.js) [data-reveal].is-visible .score-arc,
+    :global(html.reveal-all) .score-arc {
+      stroke-dashoffset: var(--dash);
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Live-Messung im Browser des Besuchers: Largest Contentful Paint, Ladeende und übertragene Bytes.
+   * Es wird nichts gespeichert oder gesendet.
+   */
+  const fmtS = (ms: number) =>
+    `${new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ms / 1000)} s`;
+  const fmtKB = (bytes: number) => `${new Intl.NumberFormat('de-CH').format(Math.round(bytes / 1024))} KB`;
+  const set = (key: string, text: string) =>
+    document.querySelectorAll<HTMLElement>(`[data-live="${key}"]`).forEach((el) => (el.textContent = text));
+
+  let lcp = 0;
+  try {
+    new PerformanceObserver((list) => {
+      const entries = list.getEntries();
+      const last = entries[entries.length - 1];
+      if (last) {
+        lcp = last.startTime;
+        set('lcp', fmtS(lcp));
+      }
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch {
+    /* Browser ohne LCP-Unterstützung (z. B. ältere Safari-Versionen) */
+  }
+
+  const measure = () => {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (!nav) return;
+    if (!lcp) set('lcp', fmtS(nav.domContentLoadedEventEnd));
+    set('load', fmtS(nav.loadEventEnd || nav.domComplete));
+
+    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    let transfer = nav.transferSize || 0;
+    let decoded = nav.encodedBodySize || 0;
+    for (const r of resources) {
+      transfer += r.transferSize || 0;
+      decoded += r.encodedBodySize || 0;
+    }
+    const fromCache = transfer < 2048;
+    set('bytes', fmtKB(fromCache ? decoded : transfer));
+    set(
+      'note',
+      fromCache
+        ? 'Dein Browser hatte die Seite schon im Cache, darum zeigen wir die komprimierte Grösse der Dateien.'
+        : 'Gemessen mit der Performance-Schnittstelle deines Browsers. Nichts davon wird gespeichert.',
+    );
+  };
+
+  if (document.readyState === 'complete') setTimeout(measure, 0);
+  else window.addEventListener('load', () => setTimeout(measure, 0), { once: true });
+</script>

@@ -1,0 +1,48 @@
+---
+/**
+ * Scroll-Reveal für beliebige Inhalte.
+ *
+ * <Reveal>…</Reveal>
+ * <Reveal as="li" effect="scale" delay={150}>…</Reveal>
+ * <Reveal index={i} stagger={80}>…</Reveal>   ← gestaffelt in Listen
+ */
+import type { HTMLAttributes, HTMLTag } from 'astro/types';
+
+type Effect = 'up' | 'down' | 'left' | 'right' | 'scale' | 'blur' | 'fade' | 'clip';
+
+type Props<Tag extends HTMLTag = 'div'> = {
+  as?: Tag;
+  effect?: Effect;
+  /** Verzögerung in ms */
+  delay?: number;
+  /** Position in einer Liste, für gestaffelte Animationen */
+  index?: number;
+  /** Abstand zwischen gestaffelten Elementen in ms */
+  stagger?: number;
+  /** Dauer in Sekunden */
+  duration?: number;
+} & HTMLAttributes<Tag>;
+
+const {
+  as: Tag = 'div',
+  effect = 'up',
+  delay = 0,
+  index = 0,
+  stagger,
+  duration,
+  style,
+  ...rest
+} = Astro.props as Props;
+
+const vars = [
+  `--i:${index}`,
+  delay ? `--reveal-delay:${delay}ms` : '',
+  stagger !== undefined ? `--reveal-stagger:${stagger}ms` : '',
+  duration ? `--reveal-duration:${duration}s` : '',
+  typeof style === 'string' ? style : '',
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<Tag data-reveal={effect} style={vars || undefined} {...rest}><slot /></Tag>

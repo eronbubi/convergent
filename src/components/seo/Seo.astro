@@ -1,0 +1,62 @@
+---
+/**
+ * Alle Meta-Tags für eine Seite: Title, Description, Canonical, Robots, Open Graph, Twitter Card, JSON-LD.
+ */
+import { site } from '../../data/site';
+
+export interface SeoProps {
+  title: string;
+  description: string;
+  /** Pfad der Seite, z. B. "/impressum/". Standard: aktueller Pfad */
+  path?: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: unknown;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  image = site.ogImage,
+  imageAlt = 'Webron – Websites, die gefunden werden. Webdesign aus dem Thurgau.',
+  noindex = false,
+  type = 'website',
+  jsonLd,
+} = Astro.props as SeoProps;
+
+const base = Astro.site ?? Astro.url;
+const normalizedPath = path.endsWith('/') ? path : `${path}/`;
+const canonical = new URL(normalizedPath, base).toString();
+const imageUrl = new URL(image, base).toString();
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<meta name="geo.region" content="CH-TG" />
+<meta name="geo.placename" content={site.address.region} />
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}

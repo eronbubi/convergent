@@ -1,0 +1,86 @@
+---
+import { site, whatsappLink } from '../../data/site';
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Angebot',
+    links: [
+      { href: '/#leistungen', label: 'Leistungen' },
+      { href: '/#pakete', label: 'Pakete und Preise' },
+      { href: '/#zahlung', label: 'Zahlung und Änderungen' },
+      { href: '/#website-check', label: 'Gratis Website-Check' },
+      { href: '/aenderung-anfragen/', label: 'Änderung anfragen' },
+    ],
+  },
+  {
+    title: 'Themen',
+    links: [
+      { href: '/webdesign-thurgau/', label: 'Webdesign Thurgau' },
+      { href: '/website-fuer-handwerker/', label: 'Website für Handwerker' },
+      { href: '/seo-fuer-kmu/', label: 'SEO für KMU' },
+      { href: '/#faq', label: 'Häufige Fragen' },
+    ],
+  },
+  {
+    title: 'Rechtliches',
+    links: [
+      { href: '/impressum/', label: 'Impressum' },
+      { href: '/datenschutz/', label: 'Datenschutz' },
+      { href: '/agb/', label: 'AGB' },
+    ],
+  },
+];
+---
+
+<footer class="relative border-t border-white/8 bg-ink-900">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)] md:py-20">
+    <div>
+      <a href="/" aria-label="Webron – zur Startseite" class="inline-block rounded-lg"><Logo /></a>
+      <p class="mt-5 max-w-xs text-[0.9375rem] text-muted">
+        Schnelle, SEO-optimierte Websites für KMU, Handwerker und Privatpersonen. Aus dem Thurgau, für die ganze
+        Schweiz.
+      </p>
+      <ul class="mt-6 space-y-2 text-[0.9375rem]">
+        <li>
+          <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 text-fg hover:text-accent">
+            <Icon name="mail" size={18} />
+            {site.email}
+          </a>
+        </li>
+        <li>
+          <a href={whatsappLink()} class="inline-flex items-center gap-2 text-fg hover:text-accent" rel="noopener">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    {
+      columns.map((col) => (
+        <nav aria-label={col.title}>
+          <h2 class="font-sans text-sm font-semibold tracking-normal text-fg">{col.title}</h2>
+          <ul class="mt-4 space-y-3 text-[0.9375rem]">
+            {col.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-muted transition-colors hover:text-fg">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="border-t border-white/8">
+    <div class="container-x flex flex-col gap-2 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name} · {site.founder} · {site.address.region}, Schweiz</p>
+      <p>Preise in CHF. Nicht MWST-pflichtig.</p>
+    </div>
+  </div>
+</footer>

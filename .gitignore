@@ -1,0 +1,23 @@
+# Build
+dist/
+.vercel/
+.astro/
+
+# Abhängigkeiten
+node_modules/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Umgebungsvariablen (niemals committen)
+.env
+.env.*
+!.env.example
+
+# Lighthouse-Rohdaten
+lighthouse-report*.html
+lighthouse-report*.json
+
+# System
+.DS_Store

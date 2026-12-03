@@ -1,0 +1,94 @@
+---
+import { packages, chf } from '../../data/pricing';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Reveal from '../motion/Reveal.astro';
+import SpotlightCard from '../motion/SpotlightCard.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+---
+
+<section id="pakete" class="section" aria-labelledby="pakete-title">
+  <div class="container-x">
+    <SectionHeader
+      id="pakete-title"
+      eyebrow="Pakete und Preise"
+      title="Klare Preise. Keine Überraschungen."
+      lead="Alle Pakete enthalten Animationen, ein Kontaktformular und Grund-SEO. Den genauen Preis bekommst du nach dem Erstgespräch als Fixpreis-Offerte."
+    />
+
+    <div class="grid items-stretch gap-4 lg:grid-cols-3 lg:gap-5">
+      {
+        packages.map((p, i) => (
+          <Reveal index={i} effect="up" class="h-full">
+            <SpotlightCard
+              as="article"
+              class:list={['flex h-full flex-col p-7 sm:p-9', p.highlight && 'pricing-highlight']}
+              aria-labelledby={`paket-${p.id}`}
+            >
+              <div class="flex h-full flex-col">
+                <div class="flex items-center justify-between gap-4">
+                  <h3 id={`paket-${p.id}`} class="text-3xl">
+                    {p.name}
+                  </h3>
+                  {p.highlight && (
+                    <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold tracking-wide text-accent-ink uppercase">
+                      Empfohlen
+                    </span>
+                  )}
+                </div>
+                <p class="mt-2 text-muted">{p.pitch}</p>
+                <p class="mt-8 flex items-baseline gap-2">
+                  <span class="text-muted">ab</span>
+                  <span class="font-display text-6xl font-bold tracking-tight tabular">{chf(p.price)}</span>
+                  <span class="text-muted">CHF</span>
+                </p>
+                <p class="mt-2 text-sm font-medium text-accent">{p.pages} · einmalig</p>
+                <p class="mt-5 text-[0.9375rem] text-muted">{p.forWhom}</p>
+                <ul class="mt-7 flex-1 space-y-3 border-t border-white/8 pt-7">
+                  {p.features.map((f) => (
+                    <li class="flex items-start gap-3 text-[0.9375rem]">
+                      <Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" strokeWidth={2.5} />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  href="#kontakt"
+                  variant={p.highlight ? 'primary' : 'secondary'}
+                  class="mt-9 w-full"
+                  data-prefill={`Paket ${p.name}`}
+                >
+                  {p.name} anfragen
+                </Button>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))
+      }
+    </div>
+
+    <Reveal effect="fade" class="mt-8 flex flex-col gap-3 text-sm text-subtle sm:flex-row sm:justify-between">
+      <p>Alle Preise in CHF. Webron ist nicht MWST-pflichtig, es kommt also nichts dazu.</p>
+      <p>Domain, Werbebudget und Tools laufen auf deinen Namen und werden direkt von dir bezahlt.</p>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .pricing-highlight {
+    border-color: rgb(212 255 58 / 0.45);
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgb(212 255 58 / 0.1), transparent 60%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.015));
+    box-shadow: 0 30px 80px -40px rgb(212 255 58 / 0.4);
+  }
+</style>
+
+<script>
+  // "Paket anfragen" füllt das Kontaktformular vor
+  document.querySelectorAll<HTMLElement>('[data-prefill]').forEach((el) =>
+    el.addEventListener('click', () =>
+      window.dispatchEvent(new CustomEvent('webron:prefill', { detail: { topic: el.dataset.prefill } })),
+    ),
+  );
+</script>

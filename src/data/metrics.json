@@ -1,0 +1,25 @@
+{
+  "measured": true,
+  "date": "2026-12-03T18:27:55.903Z",
+  "url": "Produktions-Build (lokal ausgeliefert, mit Brotli-Kompression)",
+  "tool": "Lighthouse 13.7.0",
+  "formFactor": "Mobil, simuliertes 4G",
+  "runs": 3,
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "fcp": 800,
+    "lcp": 800,
+    "tbt": 16,
+    "cls": 0,
+    "speedIndex": 1622
+  },
+  "weight": {
+    "totalBytes": 126219,
+    "requests": 10
+  }
+}

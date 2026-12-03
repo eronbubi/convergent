@@ -1,0 +1,29 @@
+---
+import Reveal from '../motion/Reveal.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  id?: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+const { eyebrow, title, id, lead, align = 'left', class: className } = Astro.props;
+const centered = align === 'center';
+---
+
+<header class:list={['mb-12 md:mb-16', centered && 'mx-auto max-w-3xl text-center', className]}>
+  <Reveal effect="fade"><p class:list={['eyebrow', centered && 'justify-center']}>{eyebrow}</p></Reveal>
+  <Reveal effect="blur" delay={80}>
+    <h2 id={id} class="h-section mt-5"><Fragment set:html={title} /></h2>
+  </Reveal>
+  {
+    lead && (
+      <Reveal effect="up" delay={160}>
+        <p class:list={['lead mt-6', !centered && 'max-w-2xl']}>{lead}</p>
+      </Reveal>
+    )
+  }
+  <slot />
+</header>

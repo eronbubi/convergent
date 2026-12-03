@@ -1,0 +1,27 @@
+---
+/**
+ * Zählt eine Zahl hoch, sobald sie sichtbar wird.
+ * Ohne JS oder bei reduzierter Bewegung steht sofort der Endwert da (kein Layout Shift,
+ * weil tabellarische Ziffern verwendet werden und der Endwert im HTML steht).
+ *
+ * <CountUp to={98} />  <CountUp to={0.8} decimals={1} suffix=" s" />
+ */
+interface Props {
+  to: number;
+  decimals?: number;
+  duration?: number;
+  prefix?: string;
+  suffix?: string;
+  class?: string;
+}
+const { to, decimals = 0, duration = 1600, prefix = '', suffix = '', class: className } = Astro.props;
+const formatted = new Intl.NumberFormat('de-CH', {
+  minimumFractionDigits: decimals,
+  maximumFractionDigits: decimals,
+}).format(to);
+---
+
+<span class:list={['tabular', className]}
+  >{prefix}<span data-countup data-to={to} data-decimals={decimals} data-duration={duration}>{formatted}</span
+  >{suffix}</span
+>

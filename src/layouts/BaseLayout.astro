@@ -1,0 +1,56 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Seo, { type SeoProps } from '../components/seo/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFloat from '../components/ui/WhatsAppFloat.astro';
+import MotionRuntime from '../components/motion/MotionRuntime.astro';
+import ScrollProgress from '../components/motion/ScrollProgress.astro';
+import { site } from '../data/site';
+
+type Props = SeoProps & { showWhatsApp?: boolean };
+const { showWhatsApp = true, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07080a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <script is:inline>
+      // Motion nur aktivieren, wenn JS läuft. Sicherheitsnetz: nach 3 s alles zeigen.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.__webronMotion) document.documentElement.classList.add('reveal-all');
+      }, 3000);
+    </script>
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-inter" preload />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo {...seo} />
+    <slot name="head" />
+  </head>
+  <body class="bg-ink-950 text-fg">
+    <a
+      href="#inhalt"
+      class="sr-only z-[100] rounded-full bg-accent px-5 py-3 font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Zum Inhalt springen</a
+    >
+    <ScrollProgress />
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+    {showWhatsApp && <WhatsAppFloat />}
+    <MotionRuntime />
+  </body>
+</html>

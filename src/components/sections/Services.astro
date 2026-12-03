@@ -1,0 +1,77 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import SpotlightCard from '../motion/SpotlightCard.astro';
+import Reveal from '../motion/Reveal.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const services: { icon: IconName; title: string; text: string; points: string[]; href: string; linkLabel: string }[] = [
+  {
+    icon: 'palette',
+    title: 'Webdesign',
+    text: 'Individuell gestaltet, nicht aus dem Baukasten. Schnell auf jedem Gerät, mit Animationen, die hochwertig wirken, und Texten, die klar sagen, was du anbietest.',
+    points: ['Mobile-first Design', 'Animationen ohne Ladezeit-Einbussen', 'Kontaktformular mit Spam-Schutz'],
+    href: '/webdesign-thurgau/',
+    linkLabel: 'Mehr zu Webdesign im Thurgau',
+  },
+  {
+    icon: 'mapPin',
+    title: 'Lokales SEO',
+    text: 'Damit dich Kunden in deiner Region finden. Wir richten dein Google Business Profil ein und hinterlegen strukturierte Daten, die Google direkt versteht.',
+    points: ['Google Business Profil', 'Schema.org Markup', 'Saubere Technik und Seitenstruktur'],
+    href: '/seo-fuer-kmu/',
+    linkLabel: 'Mehr zu SEO für KMU',
+  },
+  {
+    icon: 'server',
+    title: 'Hosting und Wartung',
+    text: 'Du willst dich nicht um Technik kümmern? Mit unseren Abos bleibt deine Seite schnell, sicher und aktuell, und kleine Änderungen sind schon dabei.',
+    points: ['Schnelles, sicheres Hosting', 'Updates und Backups', 'Kleine Änderungen inklusive'],
+    href: '#zahlung',
+    linkLabel: 'Abos ansehen',
+  },
+];
+---
+
+<section id="leistungen" class="section" aria-labelledby="leistungen-title">
+  <div class="container-x">
+    <SectionHeader
+      id="leistungen-title"
+      eyebrow="Leistungen"
+      title="Alles, was deine Website braucht. Nichts, was sie bremst."
+      lead="Von der ersten Skizze bis zur Pflege nach dem Launch. Du hast einen Ansprechpartner und musst dich um nichts Technisches kümmern."
+    />
+
+    <div class="grid gap-4 md:grid-cols-3 md:gap-5">
+      {
+        services.map((s, i) => (
+          <Reveal index={i} class="h-full">
+            <SpotlightCard as="article" class="h-full p-7 sm:p-8">
+              <div class="flex h-full flex-col">
+                <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-accent/10 text-accent ring-1 ring-accent/25">
+                  <Icon name={s.icon} size={24} />
+                </span>
+                <h3 class="mt-7 text-2xl sm:text-3xl">{s.title}</h3>
+                <p class="mt-4 text-muted">{s.text}</p>
+                <ul class="mt-6 flex-1 space-y-2.5">
+                  {s.points.map((p) => (
+                    <li class="flex items-start gap-2.5 text-[0.9375rem]">
+                      <Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent" strokeWidth={2.5} />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={s.href}
+                  class="group/link mt-8 inline-flex items-center gap-2 font-medium text-fg hover:text-accent"
+                >
+                  {s.linkLabel}
+                  <Icon name="arrowRight" size={18} class="transition-transform group-hover/link:translate-x-1" />
+                </a>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+</section>

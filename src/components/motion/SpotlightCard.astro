@@ -1,0 +1,16 @@
+---
+/**
+ * Karte mit Lichtkegel und leuchtendem Rand, die dem Mauszeiger folgen.
+ * Auf Touch-Geräten und ohne JS bleibt es eine normale Karte.
+ *
+ * <SpotlightCard as="article" class="p-8">…</SpotlightCard>
+ */
+import type { HTMLAttributes, HTMLTag } from 'astro/types';
+
+type Props<Tag extends HTMLTag = 'div'> = { as?: Tag } & HTMLAttributes<Tag>;
+const { as: Tag = 'div', class: className, ...rest } = Astro.props as Props;
+---
+
+<Tag class:list={['card spotlight isolate', className]} {...rest}>
+  <div class="relative z-10 h-full"><slot /></div>
+</Tag>

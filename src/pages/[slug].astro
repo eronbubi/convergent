@@ -1,0 +1,151 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import Reveal from '../components/motion/Reveal.astro';
+import SpotlightCard from '../components/motion/SpotlightCard.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { landingPages, type LandingPage } from '../data/landing';
+import { packages, chf } from '../data/pricing';
+import { abs, faqGraph } from '../lib/schema';
+
+export const getStaticPaths = (() =>
+  landingPages.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: LandingPage };
+const base = Astro.site ?? Astro.url;
+const path = `/${page.slug}/`;
+const others = landingPages.filter((p) => p.slug !== page.slug);
+
+const extraJsonLd = [
+  {
+    '@type': 'Service',
+    '@id': abs(`${path}#service`, base),
+    name: page.serviceName,
+    description: page.description,
+    provider: { '@id': abs('/#localbusiness', base) },
+    areaServed: [{ '@type': 'AdministrativeArea', name: 'Thurgau' }, { '@type': 'Country', name: 'Schweiz' }],
+    url: abs(path, base),
+  },
+  { ...faqGraph(page.faq, base), '@id': abs(`${path}#faq`, base) },
+];
+---
+
+<PageLayout
+  title={page.title}
+  description={page.description}
+  heading={page.heading}
+  eyebrow={page.eyebrow}
+  intro={page.intro}
+  breadcrumb={page.keyword}
+  path={path}
+  extraJsonLd={extraJsonLd}
+>
+  <div class="container-x pb-8">
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <Button href="/#kontakt" size="lg" magnetic>Gratis Erstgespräch</Button>
+      <Button href="/#website-check" size="lg" variant="secondary" icon="gauge">Gratis Website-Check</Button>
+    </div>
+  </div>
+
+  <section class="section pt-16" aria-label={`${page.keyword}: Details`}>
+    <div class="container-x space-y-5">
+      {
+        page.sections.map((s, i) => (
+          <Reveal index={0}>
+            <SpotlightCard as="article" class="p-7 sm:p-10">
+              <div class="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
+                <h2 class="text-3xl sm:text-4xl">
+                  <span class="mb-3 block font-sans text-sm font-medium tracking-normal text-accent tabular">0{i + 1}</span>
+                  {s.title}
+                </h2>
+                <div>
+                  <p class="text-lg text-muted">{s.text}</p>
+                  {s.points && (
+                    <ul class="mt-6 space-y-3">
+                      {s.points.map((p) => (
+                        <li class="flex items-start gap-3">
+                          <Icon name="check" size={18} class="mt-1 shrink-0 text-accent" strokeWidth={2.5} />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="lp-pakete">
+    <div class="container-x">
+      <h2 id="lp-pakete" class="h-section">Was es kostet</h2>
+      <ul class="mt-10 grid gap-4 md:grid-cols-3">
+        {
+          packages.map((p, i) => (
+            <Reveal as="li" index={i} class="card p-7">
+              <p class="font-display text-2xl font-semibold">{p.name}</p>
+              <p class="mt-1 text-muted">{p.pages}</p>
+              <p class="mt-5 font-display text-4xl font-bold tabular">
+                <span class="text-lg font-normal text-muted">ab</span> {chf(p.price)} <span class="text-lg font-normal text-muted">CHF</span>
+              </p>
+            </Reveal>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-muted">
+        Alle Details in den <a href="/#pakete" class="text-fg underline decoration-accent underline-offset-4">Paketen</a>. Ob
+        sich das für dich lohnt, zeigt dir der <a href="/#rechner" class="text-fg underline decoration-accent underline-offset-4">ROI-Rechner</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="lp-faq">
+    <div class="container-x max-w-4xl">
+      <h2 id="lp-faq" class="h-section">Häufige Fragen</h2>
+      <div class="accordion mt-10 border-t border-white/10">
+        {
+          page.faq.map((f) => (
+            <details class="group border-b border-white/10">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-6 text-lg font-medium">
+                {f.question}
+                <Icon name="plus" size={20} class="mt-1 shrink-0 text-accent transition-transform group-open:rotate-45" />
+              </summary>
+              <p class="pb-6 text-muted">{f.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="mt-8 text-muted">Mehr Antworten findest du in der <a href="/#faq" class="text-fg underline decoration-accent underline-offset-4">grossen FAQ</a>.</p>
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="lp-weiter">
+    <div class="container-x">
+      <div class="card flex flex-col gap-8 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 id="lp-weiter" class="text-3xl sm:text-4xl">Bereit für eine Website, die gefunden wird?</h2>
+          <p class="mt-3 text-muted">Erstgespräch gratis und unverbindlich. Zahlung erst nach Abnahme.</p>
+        </div>
+        <Button href="/#kontakt" size="lg" class="shrink-0">Gratis Erstgespräch</Button>
+      </div>
+      <nav aria-label="Weitere Themen" class="mt-10">
+        <p class="text-sm text-subtle">Weitere Themen</p>
+        <ul class="mt-3 flex flex-wrap gap-3">
+          {
+            others.map((o) => (
+              <li>
+                <a href={`/${o.slug}/`} class="inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 hover:border-accent/60 hover:text-accent">
+                  {o.keyword} <Icon name="arrowRight" size={16} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+</PageLayout>

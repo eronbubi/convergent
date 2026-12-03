@@ -1,0 +1,39 @@
+---
+/**
+ * Zerlegt einen Text in Wörter, die beim Laden nacheinander hereingleiten.
+ * Reines CSS, kein JavaScript. Für Screenreader bleibt der Satz zusammenhängend.
+ *
+ * <SplitWords text="Websites, die gefunden werden." highlight={["gefunden"]} />
+ */
+interface Props {
+  text: string;
+  /** Wörter, die mit der Akzentfarbe hervorgehoben werden */
+  highlight?: string[];
+  /** Startverzögerung in ms */
+  delay?: number;
+  class?: string;
+  /** Mit "false" nur aufteilen, aber nicht animieren */
+  animate?: boolean;
+}
+
+const { text, highlight = [], delay = 0, class: className, animate = true } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+const isHighlighted = (w: string) => highlight.some((h) => w.replace(/[.,!?:;]/g, '') === h);
+---
+
+<span
+  class:list={['split-words', className]}
+  data-animate={animate ? '' : undefined}
+  style={delay ? `--split-delay:${delay}ms` : undefined}
+>
+  <span class="sr-only">{text}</span>
+  {
+    words.map((word, i) => (
+      <>
+        <span class:list={['split-word', isHighlighted(word) && 'text-gradient']} style={`--i:${i}`} aria-hidden="true">
+          {word}
+        </span>{' '}
+      </>
+    ))
+  }
+</span>

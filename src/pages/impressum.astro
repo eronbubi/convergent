@@ -1,0 +1,73 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { site } from '../data/site';
+---
+
+<PageLayout
+  title="Impressum"
+  description="Impressum von Webron, Webdesign-Studio im Thurgau. Verantwortlich: Eron Girgin."
+  heading="Impressum"
+  breadcrumb="Impressum"
+  path="/impressum/"
+>
+  <section class="container-x pb-24">
+    <div class="prose-legal">
+      <p class="rounded-2xl border border-accent/30 bg-accent/5 p-4 text-sm text-fg">
+        Platzhalter: Bitte alle Angaben vor dem Livegang prüfen und vervollständigen (siehe CHECKLISTE.md).
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        {site.legalName}<br />
+        {site.address.street}<br />
+        {site.address.zip}
+        {site.address.city}<br />
+        Schweiz
+      </p>
+      <p>
+        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        Telefon: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      </p>
+
+      <h2>Vertretungsberechtigte Person</h2>
+      <p>{site.founder}, Inhaber</p>
+
+      <h2>Handelsregister und UID</h2>
+      <p>
+        [Falls eingetragen: Handelsregisteramt des Kantons Thurgau, Firmennummer / UID CHE-xxx.xxx.xxx. Falls nicht
+        eingetragen, diesen Abschnitt entfernen.]
+      </p>
+
+      <h2>Mehrwertsteuer</h2>
+      <p>Webron ist nicht mehrwertsteuerpflichtig. Alle Preise verstehen sich in CHF ohne MWST.</p>
+
+      <h2>Haftungsausschluss</h2>
+      <p>
+        Wir prüfen die Inhalte dieser Website sorgfältig. Trotzdem übernehmen wir keine Gewähr für die Richtigkeit,
+        Vollständigkeit und Aktualität der bereitgestellten Informationen. Haftungsansprüche wegen Schäden materieller
+        oder immaterieller Art, die aus dem Zugriff auf oder der Nutzung beziehungsweise Nichtnutzung der
+        veröffentlichten Informationen entstehen, sind ausgeschlossen, soweit gesetzlich zulässig.
+      </p>
+      <p>
+        Die Ergebnisse des Gratis Website-Checks und des ROI-Rechners sind unverbindliche Beispielwerte. Sie stellen
+        keine Zusicherung oder Garantie für Platzierungen, Anfragen oder Umsätze dar.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Verweise und Links auf Websites Dritter liegen ausserhalb unseres Verantwortungsbereichs. Der Zugriff und die
+        Nutzung solcher Websites erfolgen auf eigene Gefahr.
+      </p>
+
+      <h2>Urheberrechte</h2>
+      <p>
+        Die Urheber- und alle anderen Rechte an Inhalten, Bildern und Dateien auf dieser Website gehören
+        ausschliesslich {site.name} oder den speziell genannten Rechteinhabern. Für die Reproduktion jeglicher Elemente
+        ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen.
+      </p>
+      <p>
+        Verwendete Schriften: Bricolage Grotesque und Inter, beide unter der SIL Open Font License, selbst gehostet.
+      </p>
+    </div>
+  </section>
+</PageLayout>

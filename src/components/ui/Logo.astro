@@ -1,0 +1,21 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2.5 font-display text-[1.35rem] font-bold tracking-tight', className]}>
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
+    <rect width="32" height="32" rx="9" fill="var(--color-accent)"></rect>
+    <path
+      d="M7.5 10.5 11 22h.2l3-8.4h.2l3 8.4h.2l3.5-11.5"
+      fill="none"
+      stroke="var(--color-accent-ink)"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <circle cx="24.6" cy="10.6" r="1.9" fill="var(--color-accent-ink)"></circle>
+  </svg>
+  <span>Webron</span>
+</span>

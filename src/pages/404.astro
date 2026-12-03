@@ -1,0 +1,21 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<PageLayout
+  title="Seite nicht gefunden"
+  description="Diese Seite gibt es nicht (mehr)."
+  heading="Diese Seite gibt es nicht."
+  breadcrumb="404"
+  path="/404/"
+  noindex
+>
+  <section class="container-x pb-24">
+    <p class="lead max-w-2xl">Vielleicht hat sich ein Tippfehler eingeschlichen. Hier geht es weiter:</p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <Button href="/" size="lg">Zur Startseite</Button>
+      <Button href="/#kontakt" size="lg" variant="secondary">Kontakt</Button>
+    </div>
+  </section>
+</PageLayout>

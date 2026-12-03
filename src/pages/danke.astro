@@ -1,0 +1,36 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { site, whatsappLink } from '../data/site';
+---
+
+<PageLayout
+  title="Danke für deine Nachricht"
+  description="Deine Nachricht an Webron ist angekommen."
+  heading="Danke, wir melden uns."
+  breadcrumb="Danke"
+  path="/danke/"
+  noindex
+>
+  <section class="container-x pb-24">
+    <p id="danke-text" class="lead max-w-2xl">
+      Deine Nachricht ist angekommen. Wir antworten innerhalb von 1 bis 2 Werktagen, meist schneller.
+    </p>
+    <p id="danke-fehler" class="lead hidden max-w-2xl text-danger"></p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <Button href="/" size="lg">Zur Startseite</Button>
+      <Button href={whatsappLink()} size="lg" variant="secondary" icon="whatsapp" rel="noopener">WhatsApp</Button>
+      <Button href={`mailto:${site.email}`} size="lg" variant="ghost" icon="mail">{site.email}</Button>
+    </div>
+  </section>
+  <script>
+    // Ohne-JS-Fallback des Formulars leitet bei Fehlern mit ?fehler=… hierher
+    const error = new URLSearchParams(location.search).get('fehler');
+    if (error) {
+      document.getElementById('danke-text')!.textContent = 'Das hat leider nicht geklappt.';
+      const el = document.getElementById('danke-fehler')!;
+      el.textContent = `${error} Geh zurück und versuch es nochmals, oder schreib uns direkt.`;
+      el.classList.remove('hidden');
+    }
+  </script>
+</PageLayout>
