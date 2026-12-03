@@ -1,6 +1,6 @@
 ---
 /**
- * Button oder Link mit Glanz-Effekt beim Hover und optionalem Magnet-Effekt.
+ * Button oder Link, flach und ruhig, mit optionalem Magnet-Effekt.
  */
 import type { HTMLAttributes } from 'astro/types';
 import Icon, { type IconName } from './Icon.astro';
@@ -42,8 +42,7 @@ const classes = [
   data-magnetic={magnetic ? '0.2' : undefined}
   {...rest}
 >
-  <span class="btn-shine" aria-hidden="true"></span>
-  <span class="relative z-10 inline-flex items-center gap-2.5">
+  <span class="inline-flex items-center gap-2.5">
     <slot />
     {
       icon && (
@@ -58,55 +57,45 @@ const classes = [
 <style>
   .btn {
     position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     border-radius: 999px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 550;
+    letter-spacing: -0.005em;
     line-height: 1;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
+    border: 1px solid transparent;
     transition:
-      background-color 0.25s,
-      color 0.25s,
-      border-color 0.25s,
-      box-shadow 0.35s;
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
   }
   .btn-md {
-    min-height: 2.875rem;
-    padding: 0 1.375rem;
-    font-size: 0.9688rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.9375rem;
   }
   .btn-lg {
-    min-height: 3.5rem;
-    padding: 0 1.875rem;
-    font-size: 1.0625rem;
+    min-height: 3.375rem;
+    padding: 0 1.75rem;
+    font-size: 1.0313rem;
   }
   .btn-primary {
     background: var(--color-accent);
     color: var(--color-accent-ink);
-    box-shadow:
-      0 0 0 1px rgb(212 255 58 / 0.4),
-      0 10px 40px -10px rgb(212 255 58 / 0.55);
   }
   .btn-primary:hover {
     background: var(--color-accent-300);
-    box-shadow:
-      0 0 0 1px rgb(212 255 58 / 0.6),
-      0 16px 50px -8px rgb(212 255 58 / 0.7);
   }
   .btn-secondary {
-    background: rgb(255 255 255 / 0.04);
     color: var(--color-fg);
-    border: 1px solid rgb(255 255 255 / 0.14);
+    border-color: var(--color-line-strong);
   }
   .btn-secondary:hover {
-    background: rgb(255 255 255 / 0.08);
-    border-color: rgb(255 255 255 / 0.28);
+    border-color: var(--color-muted);
   }
   .btn-ghost {
     color: var(--color-fg);
@@ -120,33 +109,18 @@ const classes = [
     cursor: progress;
   }
 
-  .btn-shine {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
-    translate: -120% 0;
-    opacity: 0;
-  }
-  .btn-secondary .btn-shine,
-  .btn-ghost .btn-shine {
-    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.12) 50%, transparent 70%);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .btn:hover .btn-shine {
-      opacity: 1;
-      translate: 120% 0;
-      transition: translate 0.8s var(--ease-out-expo);
-    }
     .btn-icon {
-      transition: translate 0.35s var(--ease-out-expo);
+      transition: translate 0.3s var(--ease-out-expo);
     }
     .btn:hover .btn-icon {
       translate: 3px 0;
     }
-    .btn:active {
-      scale: 0.98;
+  }
+
+  @media (forced-colors: active) {
+    .btn {
+      border-color: ButtonText;
     }
   }
 </style>

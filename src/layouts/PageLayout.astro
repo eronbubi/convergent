@@ -3,7 +3,6 @@
  * Layout für Unterseiten (Rechtliches, Landingpages, Formulare) mit Seitenkopf und Breadcrumbs.
  */
 import BaseLayout from './BaseLayout.astro';
-import AuroraBackground from '../components/motion/AuroraBackground.astro';
 import SplitWords from '../components/motion/SplitWords.astro';
 import { breadcrumbGraph, graph, organizationGraph } from '../lib/schema';
 import type { SeoProps } from '../components/seo/Seo.astro';
@@ -33,8 +32,7 @@ const jsonLd = graph(
 ---
 
 <BaseLayout {...seo} path={path} jsonLd={jsonLd}>
-  <section class="relative isolate overflow-hidden pt-[calc(var(--header-h)+3rem)] pb-12 md:pt-[calc(var(--header-h)+5rem)] md:pb-16">
-    <AuroraBackground />
+  <section class="relative pt-[calc(var(--header-h)+3rem)] pb-12 md:pt-[calc(var(--header-h)+5rem)] md:pb-16">
     <div class="container-x">
       <nav aria-label="Brotkrumen" class="text-sm text-subtle">
         <ol class="flex flex-wrap items-center gap-2">
@@ -43,8 +41,8 @@ const jsonLd = graph(
           <li aria-current="page" class="text-muted">{breadcrumb}</li>
         </ol>
       </nav>
-      {eyebrow && <p class="eyebrow mt-8">{eyebrow}</p>}
-      <h1 class="mt-5 max-w-4xl text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.98] font-bold tracking-[-0.04em]">
+      {eyebrow && <p class="eyebrow mt-10">{eyebrow}</p>}
+      <h1 class="mt-6 max-w-4xl text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.98]">
         <SplitWords text={heading} />
       </h1>
       {intro && <p class="lead mt-6 max-w-2xl">{intro}</p>}

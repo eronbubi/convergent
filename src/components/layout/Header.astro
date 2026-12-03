@@ -32,7 +32,7 @@ import Icon from '../ui/Icon.astro';
       <span class="hidden sm:block"><Button href="/#kontakt" icon="arrowRight">Gratis Erstgespräch</Button></span>
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-fg lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-full border border-line-strong text-fg lg:hidden"
         popovertarget="mobile-nav"
         aria-label="Menü öffnen"
       >
@@ -47,7 +47,7 @@ import Icon from '../ui/Icon.astro';
     <Logo />
     <button
       type="button"
-      class="inline-flex size-11 items-center justify-center rounded-full border border-white/12"
+      class="inline-flex size-11 items-center justify-center rounded-full border border-line-strong"
       popovertarget="mobile-nav"
       popovertargetaction="hide"
       aria-label="Menü schliessen"
@@ -59,8 +59,8 @@ import Icon from '../ui/Icon.astro';
     <ul class="flex flex-col">
       {
         mainNav.map((item, i) => (
-          <li class="mobile-nav-item border-b border-white/8" style={`--i:${i}`}>
-            <a href={item.href} class="flex items-center justify-between py-4 font-display text-3xl font-semibold">
+          <li class="mobile-nav-item border-b border-line" style={`--i:${i}`}>
+            <a href={item.href} class="flex items-center justify-between py-4 font-display text-4xl">
               {item.label}
               <Icon name="arrowUpRight" size={22} class="text-accent" />
             </a>
@@ -83,10 +83,10 @@ import Icon from '../ui/Icon.astro';
     border-bottom: 1px solid transparent;
   }
   :global(html[data-scrolled]) .site-header {
-    background: rgb(7 8 10 / 0.72);
+    background: rgb(21 19 17 / 0.82);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border-bottom-color: rgb(255 255 255 / 0.07);
+    border-bottom-color: var(--color-line);
   }
 
   .mobile-nav {

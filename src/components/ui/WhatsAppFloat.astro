@@ -5,24 +5,24 @@ import Icon from './Icon.astro';
 
 <a
   href={whatsappLink()}
-  class="wa-float fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-[#25d366] text-[#06210f] shadow-[0_12px_40px_-10px_rgb(37_211_102/0.7)] transition-transform hover:scale-105 sm:right-6 sm:bottom-6"
+  class="wa-float fixed right-4 bottom-4 z-40 inline-flex size-13 items-center justify-center rounded-full border border-line-strong bg-ink-850 text-fg transition-colors hover:border-[#25d366] hover:text-[#25d366] sm:right-6 sm:bottom-6"
   rel="noopener"
   aria-label="Per WhatsApp schreiben"
   data-magnetic="0.25"
 >
-  <Icon name="whatsapp" size={28} />
+  <Icon name="whatsapp" size={24} />
 </a>
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
     .wa-float {
-      animation: wa-in 0.8s var(--ease-spring) 1.2s both;
+      animation: wa-in 0.6s var(--ease-out-expo) 1.2s both;
     }
   }
   @keyframes wa-in {
     from {
       opacity: 0;
-      scale: 0.6;
+      translate: 0 0.75rem;
     }
   }
 </style>

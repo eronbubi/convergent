@@ -16,12 +16,12 @@ const topics = [
 ---
 
 <section id="kontakt" class="section relative overflow-hidden" aria-labelledby="kontakt-title">
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-[radial-gradient(60%_60%_at_50%_100%,rgb(212_255_58/0.1),transparent)]" aria-hidden="true"></div>
-  <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-    <div>
-      <Reveal effect="fade"><p class="eyebrow">Kontakt</p></Reveal>
-      <Reveal effect="blur" delay={80}>
-        <h2 id="kontakt-title" class="h-section mt-5">Lass uns über deine Website reden.</h2>
+  <div class="container-x">
+  <div class="grid gap-12 border-t border-line pt-6 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5">
+      <Reveal effect="fade"><p class="eyebrow pt-3"><span class="eyebrow-num">12</span>Kontakt</p></Reveal>
+      <Reveal effect="up" delay={60}>
+        <h2 id="kontakt-title" class="h-section mt-8">Lass uns über deine Website reden.</h2>
       </Reveal>
       <Reveal delay={160}>
         <p class="lead mt-6">
@@ -30,26 +30,26 @@ const topics = [
         </p>
       </Reveal>
 
-      <Reveal delay={220} class="card mt-10 flex items-center gap-5 p-6">
-        <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-600 font-display text-xl font-bold text-accent-ink" aria-hidden="true">EG</span>
+      <Reveal delay={220} class="mt-10 flex items-center gap-5 border-y border-line py-6">
+        <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-full border border-line-strong font-display text-2xl text-accent" aria-hidden="true">EG</span>
         <div>
-          <p class="font-display text-xl font-semibold">{site.founder}</p>
+          <p class="font-display text-2xl">{site.founder}</p>
           <p class="text-[0.9375rem] text-muted">Gründer von Webron. Dein direkter Ansprechpartner, vom Gespräch bis zum Launch.</p>
         </div>
       </Reveal>
 
-      <Reveal delay={280} class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+      <Reveal delay={280} class="mt-6 flex flex-col gap-3 sm:items-start">
         <a
           href={whatsappLink()}
           rel="noopener"
-          class="inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#25d366] px-6 font-semibold text-[#06210f] transition-[filter] hover:brightness-110"
+          class="inline-flex min-h-13 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-accent px-6 font-medium text-accent-ink transition-colors hover:bg-accent-300"
         >
           <Icon name="whatsapp" size={22} class="shrink-0" />
           Per WhatsApp schreiben
         </a>
         <a
           href={`mailto:${site.email}`}
-          class="inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full border border-white/14 px-6 font-semibold transition-colors hover:border-white/30"
+          class="inline-flex min-h-13 items-center justify-center gap-3 whitespace-nowrap rounded-full border border-line-strong px-6 font-medium transition-colors hover:border-muted"
         >
           <Icon name="mail" size={20} class="shrink-0" />
           {site.email}
@@ -57,7 +57,7 @@ const topics = [
       </Reveal>
     </div>
 
-    <Reveal effect="up" delay={120}>
+    <Reveal effect="up" delay={120} class="lg:col-span-7 lg:mt-3">
       <div class="card p-6 sm:p-9">
         <form
           id="contact-form"
@@ -123,6 +123,7 @@ const topics = [
         </div>
       </div>
     </Reveal>
+  </div>
   </div>
 </section>
 

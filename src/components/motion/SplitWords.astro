@@ -30,7 +30,7 @@ const isHighlighted = (w: string) => highlight.some((h) => w.replace(/[.,!?:;]/g
   {
     words.map((word, i) => (
       <>
-        <span class:list={['split-word', isHighlighted(word) && 'text-gradient']} style={`--i:${i}`} aria-hidden="true">
+        <span class:list={['split-word', isHighlighted(word) && 'text-highlight']} style={`--i:${i}`} aria-hidden="true">
           {word}
         </span>{' '}
       </>

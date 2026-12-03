@@ -27,6 +27,9 @@ ein kleines Modul (`motion.ts`, ca. 1 KB komprimiert) und ein paar CSS-Regeln in
 | `ScrollProgress.astro` | Lesefortschritt oben (reines CSS) | `<ScrollProgress />` |
 | `data-magnetic` | Button folgt leicht der Maus | `<a data-magnetic="0.25">…</a>` |
 
+> Die Webron-Seite selbst nutzt bewusst nur `Reveal`, `SplitWords` und `CountUp`. `SpotlightCard`, `AuroraBackground` und
+> `ScrollProgress` sind für Kundenprojekte gedacht, bei denen ein auffälligerer Look gewünscht ist.
+
 ## In einem Kundenprojekt verwenden
 
 1. Ordner `src/components/motion/` kopieren.

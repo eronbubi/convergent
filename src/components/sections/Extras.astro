@@ -25,29 +25,25 @@ const extras: { icon: IconName; title: string; text: string; gain: string }[] = 
 ];
 ---
 
-<section id="extras" class="section pt-0" aria-labelledby="extras-title">
+<section id="extras" class="section" aria-labelledby="extras-title">
   <div class="container-x">
-    <div class="card overflow-hidden p-7 sm:p-10 lg:p-14">
-      <SectionHeader
-        id="extras-title"
-        eyebrow="Mehrwert-Extras"
-        title="Die Extras, die den Unterschied machen."
-        class="mb-10! md:mb-10!"
-      />
-      <ul class="grid gap-10 md:grid-cols-3 md:gap-8">
-        {
-          extras.map((e, i) => (
-            <Reveal as="li" index={i} effect="blur">
-              <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-ink">
-                <Icon name={e.icon} size={24} strokeWidth={2} />
-              </span>
-              <h3 class="mt-6 text-2xl">{e.title}</h3>
-              <p class="mt-3 text-muted">{e.text}</p>
-              <p class="mt-4 text-[0.9375rem] font-medium text-fg">{e.gain}</p>
-            </Reveal>
-          ))
-        }
-      </ul>
-    </div>
+    <SectionHeader
+      id="extras-title"
+      index="07"
+      eyebrow="Mehrwert-Extras"
+      title="Die Extras, die den Unterschied machen."
+    />
+    <ul class="grid gap-10 md:grid-cols-3 md:gap-8">
+      {
+        extras.map((e, i) => (
+          <Reveal as="li" index={i} class="border-t border-line pt-6">
+            <Icon name={e.icon} size={22} class="text-accent" />
+            <h3 class="mt-5 text-xl">{e.title}</h3>
+            <p class="mt-3 text-muted">{e.text}</p>
+            <p class="mt-4 text-[0.9375rem] text-fg">{e.gain}</p>
+          </Reveal>
+        ))
+      }
+    </ul>
   </div>
 </section>

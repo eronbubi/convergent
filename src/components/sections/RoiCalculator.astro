@@ -26,6 +26,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
   <div class="container-x">
     <SectionHeader
       id="rechner-title"
+      index="03"
       eyebrow="Lohnt sich das für dich?"
       title="Rechne es selbst nach."
       lead="Eine Website kostet Geld. Die Frage ist, wie viele zusätzliche Aufträge sie braucht, bis sie bezahlt ist. Gib deine Zahlen ein, die Rechnung läuft nur in deinem Browser."
@@ -42,7 +43,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
         aria-label="ROI-Rechner"
       >
         <!-- Eingaben -->
-        <div class="space-y-8 border-b border-white/8 p-6 sm:p-9 lg:border-r lg:border-b-0">
+        <div class="space-y-8 border-b border-line p-6 sm:p-9 lg:border-r lg:border-b-0">
           <div>
             <label for="roi-value" class="field-label">Was bringt dir ein zusätzlicher Auftrag oder Kunde im Schnitt?</label>
             <div class="relative">
@@ -56,7 +57,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
                 max="1000000"
                 step="10"
                 value={defaults.orderValue}
-                class="field pl-14 font-display text-2xl font-semibold tabular"
+                class="field pl-14 font-display text-2xl tabular"
                 aria-describedby="roi-value-hint"
               />
             </div>
@@ -105,7 +106,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
             </div>
           </fieldset>
 
-          <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-5 text-sm text-muted">
+          <div class="rounded-2xl border border-line bg-white/[0.02] p-5 text-sm text-muted">
             <p class="font-medium text-fg">So rechnen wir</p>
             <p class="mt-2">
               Paketpreis geteilt durch den Wert eines Auftrags, aufgerundet. Für den Verlauf kommen die monatlichen
@@ -118,7 +119,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
         <div class="flex flex-col p-6 sm:p-9">
           <div aria-live="polite" aria-atomic="true">
             <p class="text-muted">Beispielrechnung</p>
-            <p class="mt-2 font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+            <p class="mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl">
               Du brauchst nur{' '}
               <span class="roi-big text-accent tabular" data-out="breakEven">{result.ordersToBreakEven}</span>{' '}
               <span data-out="breakEvenLabel">{result.ordersToBreakEven === 1 ? 'zusätzlichen Auftrag' : 'zusätzliche Aufträge'}</span>,
@@ -136,13 +137,13 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
               <span class="font-medium text-fg">Kosten kumuliert über 12 Monate (CHF)</span>
               <span class="flex items-center gap-4 text-muted">
                 <span class="inline-flex items-center gap-2"><span class="size-3 rounded-[3px] bg-accent"></span>Website</span>
-                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-[3px] bg-white/45"></span>Abo</span>
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-[3px] bg-[#7a7064]"></span>Abo</span>
               </span>
             </figcaption>
             <div class="chart relative h-56 pl-12 sm:h-64" aria-hidden="true">
               {
                 gridLines.map((g) => (
-                  <div class="absolute right-0 left-12 border-t border-white/7" style={`bottom:${pct(g)}`}>
+                  <div class="absolute right-0 left-12 border-t border-line" style={`bottom:${pct(g)}`}>
                     <span class="absolute -top-2.5 -left-12 w-10 text-right text-xs text-subtle tabular">
                       {g === 0 ? '0' : `${g / 1000}k`}
                     </span>
@@ -153,7 +154,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
                 {
                   result.months.map((mo) => (
                     <div class="bar group relative flex h-full flex-1 flex-col justify-end" data-month={mo.month}>
-                      <div class="bar-care rounded-t-[4px] bg-white/45" style={`height:${pct(mo.cost - pkg.price)}`} />
+                      <div class="bar-care rounded-t-[4px] bg-[#7a7064]" style={`height:${pct(mo.cost - pkg.price)}`} />
                       <div class="bar-pkg mt-[2px] rounded-t-[4px] bg-accent" style={`height:${pct(pkg.price)}`} />
                       <div class="tooltip">
                         <strong data-tip="title">{mo.month === 0 ? 'Start' : `Monat ${mo.month}`}</strong>
@@ -179,7 +180,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
               <tbody data-out="table">
                 {
                   result.months.map((mo) => (
-                    <tr class="border-t border-white/8">
+                    <tr class="border-t border-line">
                       <td class="py-1.5">{mo.month === 0 ? 'Start' : mo.month}</td>
                       <td class="py-1.5">{chf(mo.cost)} CHF</td>
                       <td class="py-1.5">{mo.orders}</td>
@@ -190,7 +191,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
             </table>
           </details>
 
-          <div class="mt-8 flex flex-col gap-5 border-t border-white/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div class="mt-8 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p class="flex max-w-sm items-start gap-2.5 text-sm text-subtle">
               <Icon name="info" size={18} class="mt-0.5 shrink-0" />
               <span>Nur eine Beispielrechnung, kein Versprechen. Wie viele Anfragen deine Website bringt, hängt von deiner Branche, deiner Region und deinem Angebot ab.</span>
@@ -209,7 +210,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
     display: block;
     cursor: pointer;
     border-radius: 0.875rem;
-    border: 1px solid rgb(255 255 255 / 0.12);
+    border: 1px solid #6a6258;
     background: rgb(255 255 255 / 0.02);
     padding: 0.75rem 0.5rem;
     text-align: center;
@@ -219,11 +220,11 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
       box-shadow 0.2s;
   }
   .seg:hover {
-    border-color: rgb(255 255 255 / 0.25);
+    border-color: #8a8174;
   }
   .seg:has(input:checked) {
     border-color: var(--color-accent);
-    background: rgb(212 255 58 / 0.08);
+    background: rgb(232 116 59 / 0.1);
     box-shadow: inset 0 0 0 1px var(--color-accent);
   }
   .seg:has(input:focus-visible) {
@@ -249,7 +250,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
     border-radius: 50%;
     background: var(--color-fg);
     border: 4px solid var(--color-accent);
-    box-shadow: 0 0 0 6px rgb(212 255 58 / 0.15);
+    box-shadow: 0 0 0 6px rgb(232 116 59 / 0.22);
   }
   .roi-range::-moz-range-thumb {
     width: 14px;
@@ -257,7 +258,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
     border-radius: 50%;
     background: var(--color-fg);
     border: 4px solid var(--color-accent);
-    box-shadow: 0 0 0 6px rgb(212 255 58 / 0.15);
+    box-shadow: 0 0 0 6px rgb(232 116 59 / 0.22);
   }
 
   .roi-big {
@@ -296,7 +297,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
     padding: 0.625rem 0.75rem;
     border-radius: 0.75rem;
     background: var(--color-ink-700);
-    border: 1px solid rgb(255 255 255 / 0.12);
+    border: 1px solid #6a6258;
     font-size: 0.8125rem;
     white-space: nowrap;
     color: var(--color-muted);
@@ -387,7 +388,7 @@ const pct = (v: number) => `${((v / yMax) * 100).toFixed(2)}%`;
       out('table').innerHTML = r.months
         .map(
           (mo) =>
-            `<tr class="border-t border-white/8"><td class="py-1.5">${mo.month === 0 ? 'Start' : mo.month}</td><td class="py-1.5">${nf.format(mo.cost)} CHF</td><td class="py-1.5">${mo.orders}</td></tr>`,
+            `<tr class="border-t border-line"><td class="py-1.5">${mo.month === 0 ? 'Start' : mo.month}</td><td class="py-1.5">${nf.format(mo.cost)} CHF</td><td class="py-1.5">${mo.orders}</td></tr>`,
         )
         .join('');
 

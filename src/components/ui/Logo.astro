@@ -5,17 +5,25 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<span class:list={['inline-flex items-center gap-2.5 font-display text-[1.35rem] font-bold tracking-tight', className]}>
-  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
-    <rect width="32" height="32" rx="9" fill="var(--color-accent)"></rect>
-    <path
-      d="M7.5 10.5 11 22h.2l3-8.4h.2l3 8.4h.2l3.5-11.5"
-      fill="none"
-      stroke="var(--color-accent-ink)"
-      stroke-width="2.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"></path>
-    <circle cx="24.6" cy="10.6" r="1.9" fill="var(--color-accent-ink)"></circle>
-  </svg>
-  <span>Webron</span>
+<span class:list={['logo inline-flex items-baseline font-display text-[1.75rem] leading-none', className]}>
+  Webron<span class="logo-dot" aria-hidden="true"></span>
 </span>
+
+<style>
+  .logo {
+    letter-spacing: -0.01em;
+  }
+  .logo-dot {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    margin-left: 0.06em;
+    border-radius: 999px;
+    background: var(--color-accent);
+  }
+  @media (forced-colors: active) {
+    .logo-dot {
+      background: CanvasText;
+    }
+  }
+</style>

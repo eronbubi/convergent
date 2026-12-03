@@ -1,6 +1,5 @@
 ---
 import SectionHeader from '../ui/SectionHeader.astro';
-import SpotlightCard from '../motion/SpotlightCard.astro';
 import Reveal from '../motion/Reveal.astro';
 import Icon, { type IconName } from '../ui/Icon.astro';
 
@@ -36,31 +35,30 @@ const benefits: { icon: IconName; title: string; text: string; gain: string }[] 
   <div class="container-x">
     <SectionHeader
       id="nutzen-title"
+      index="02"
       eyebrow="Was du davon hast"
       title="Eine Website ist kein Selbstzweck."
       lead="Sie soll dir Kunden bringen und Arbeit abnehmen. Darum geht es bei jeder Seite, die wir bauen."
     />
 
-    <div class="grid gap-4 sm:grid-cols-2 md:gap-5">
+    <div class="grid gap-x-8 gap-y-14 md:grid-cols-12">
       {
         benefits.map((b, i) => (
-          <Reveal index={i} stagger={100} class="h-full">
-            <SpotlightCard as="article" class="h-full p-7 sm:p-9">
-              <div class="flex h-full flex-col">
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-accent/10 text-accent ring-1 ring-accent/25">
-                    <Icon name={b.icon} size={24} />
-                  </span>
-                  <span class="font-display text-sm text-subtle tabular">0{i + 1}</span>
-                </div>
-                <h3 class="mt-8 text-3xl sm:text-4xl">{b.title}</h3>
-                <p class="mt-4 flex-1 text-muted">{b.text}</p>
-                <p class="mt-7 flex items-start gap-3 border-t border-white/8 pt-5 font-medium text-fg">
-                  <Icon name="arrowRight" size={18} class="mt-1 shrink-0 text-accent" />
-                  {b.gain}
-                </p>
-              </div>
-            </SpotlightCard>
+          <Reveal
+            as="article"
+            index={i % 2}
+            class:list={['flex flex-col border-t border-line pt-6 md:col-span-6 lg:col-span-5', i % 2 === 1 && 'lg:col-start-8']}
+          >
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-accent tabular">0{i + 1}</span>
+              <Icon name={b.icon} size={20} class="text-subtle" />
+            </div>
+            <h3 class="mt-6 font-display text-4xl font-normal tracking-[-0.015em] sm:text-5xl">{b.title}</h3>
+            <p class="mt-5 flex-1 text-muted">{b.text}</p>
+            <p class="mt-6 flex items-start gap-3 text-fg">
+              <Icon name="arrowRight" size={18} class="mt-1 shrink-0 text-accent" />
+              {b.gain}
+            </p>
           </Reveal>
         ))
       }

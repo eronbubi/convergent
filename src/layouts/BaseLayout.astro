@@ -6,7 +6,6 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import WhatsAppFloat from '../components/ui/WhatsAppFloat.astro';
 import MotionRuntime from '../components/motion/MotionRuntime.astro';
-import ScrollProgress from '../components/motion/ScrollProgress.astro';
 import { site } from '../data/site';
 
 type Props = SeoProps & { showWhatsApp?: boolean };
@@ -18,7 +17,7 @@ const { showWhatsApp = true, ...seo } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07080a" />
+    <meta name="theme-color" content="#151311" />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
     <script is:inline>
@@ -28,7 +27,7 @@ const { showWhatsApp = true, ...seo } = Astro.props;
         if (!window.__webronMotion) document.documentElement.classList.add('reveal-all');
       }, 3000);
     </script>
-    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-serif" preload />
     <Font cssVariable="--font-inter" preload />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -44,7 +43,6 @@ const { showWhatsApp = true, ...seo } = Astro.props;
       class="sr-only z-[100] rounded-full bg-accent px-5 py-3 font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >Zum Inhalt springen</a
     >
-    <ScrollProgress />
     <Header />
     <main id="inhalt">
       <slot />

@@ -87,9 +87,9 @@ const extraJsonLd = [
         {
           packages.map((p, i) => (
             <Reveal as="li" index={i} class="card p-7">
-              <p class="font-display text-2xl font-semibold">{p.name}</p>
+              <p class="font-display text-2xl">{p.name}</p>
               <p class="mt-1 text-muted">{p.pages}</p>
-              <p class="mt-5 font-display text-4xl font-bold tabular">
+              <p class="mt-5 font-display text-4xl tabular">
                 <span class="text-lg font-normal text-muted">ab</span> {chf(p.price)} <span class="text-lg font-normal text-muted">CHF</span>
               </p>
             </Reveal>
@@ -106,10 +106,10 @@ const extraJsonLd = [
   <section class="section pt-0" aria-labelledby="lp-faq">
     <div class="container-x max-w-4xl">
       <h2 id="lp-faq" class="h-section">Häufige Fragen</h2>
-      <div class="accordion mt-10 border-t border-white/10">
+      <div class="accordion mt-10 border-t border-line-strong">
         {
           page.faq.map((f) => (
-            <details class="group border-b border-white/10">
+            <details class="group border-b border-line-strong">
               <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-6 text-lg font-medium">
                 {f.question}
                 <Icon name="plus" size={20} class="mt-1 shrink-0 text-accent transition-transform group-open:rotate-45" />
@@ -138,7 +138,7 @@ const extraJsonLd = [
           {
             others.map((o) => (
               <li>
-                <a href={`/${o.slug}/`} class="inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 hover:border-accent/60 hover:text-accent">
+                <a href={`/${o.slug}/`} class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 hover:border-accent/60 hover:text-accent">
                   {o.keyword} <Icon name="arrowRight" size={16} />
                 </a>
               </li>
