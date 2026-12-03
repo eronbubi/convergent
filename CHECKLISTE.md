@@ -3,22 +3,24 @@
 Alles, was noch ausgefüllt oder entschieden werden muss. Platzhalter sind im Code mit `TODO` bzw. `[eckigen Klammern]` markiert.
 
 ## Kontaktdaten · `src/data/site.ts`
-- [ ] E-Mail-Adresse (`email`)
-- [ ] Telefonnummer (`phone` und `phoneHref`)
+- [x] E-Mail-Adresse (`email`)
+- [x] Telefonnummer (`phone` und `phoneHref`, gleich wie WhatsApp)
 - [x] WhatsApp-Nummer (`whatsapp`: 076 346 52 55)
-- [ ] Adresse (`street`, `zip`, `city`) und ggf. genauere Koordinaten (`geo`)
-- [ ] Exakte Firmenbezeichnung (`legalName`)
+- [x] Adresse (Seestrasse 129, 8266 Steckborn) und Koordinaten
+- [x] Bezeichnung (`legalName`: Eron Girgin (Webron), kein Handelsregistereintrag)
 - [ ] Social-Profile und Google-Business-Link (`social`), leere Einträge werden nicht ausgegeben
 
 ## Rechtliches
-- [ ] **Impressum** (`src/pages/impressum.astro`): Handelsregister/UID ergänzen oder Abschnitt entfernen
-- [ ] **Datenschutz** (`src/pages/datenschutz.astro`): Hosting, Mailversand und Statistik an die tatsächlich
-      genutzten Dienste anpassen, Datum aktualisieren, rechtlich prüfen lassen
-- [ ] **AGB** (`src/pages/agb.astro`): Abo-Laufzeit und Kündigungsfrist, Verfall nicht genutzter Änderungen,
-      Gerichtsstand ergänzen, rechtlich prüfen lassen
+- [x] **Impressum**: keine UID, Abschnitt «Rechtsform» angepasst
+- [x] **Datenschutz**: Vercel (Hosting) und Resend (Mail) eingetragen, Abschnitt Statistik entfernt
+- [ ] **Datenschutz**: Datum bei Änderungen anpassen und rechtlich prüfen lassen
+- [x] **AGB**: Abos monatlich kündbar auf Ende des Folgemonats, nicht bezogene Änderungen verfallen am
+      Monatsende, Gerichtsstand Steckborn TG (Standardwerte, bei Bedarf ändern)
+- [ ] **AGB**: rechtlich prüfen lassen
 
 ## Referenzen · `src/components/sections/References.astro`
-- [ ] Sobald Projekte live sind: Screenshots + echte Angaben eintragen (keine erfundenen Ergebnisse oder Bewertungen)
+- [x] Eigene Projekte eingetragen: Convergent und Claudemotion (Screenshots in `src/assets/references/`)
+- [ ] Kundenprojekte ergänzen, sobald live (keine erfundenen Ergebnisse oder Bewertungen)
 
 ## Domain und Deploy
 - [ ] Domain registrieren (auf eigenen Namen) und in Vercel verbinden

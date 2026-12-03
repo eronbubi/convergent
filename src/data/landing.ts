@@ -29,7 +29,7 @@ export const landingPages: LandingPage[] = [
     sections: [
       {
         title: 'Warum ein Webdesigner aus der Region?',
-        text: 'Weil kurze Wege die Arbeit einfacher machen. Wir treffen uns persönlich, kennen die Gemeinden und wissen, wonach deine Kunden in Frauenfeld, Weinfelden, Kreuzlingen oder Arbon suchen.',
+        text: 'Weil kurze Wege die Arbeit einfacher machen. Wir treffen uns persönlich, kennen die Gemeinden und wissen, wonach deine Kunden in Steckborn, Frauenfeld, Weinfelden, Kreuzlingen oder Arbon suchen.',
         points: [
           'Persönliches Erstgespräch vor Ort, per Telefon oder Video',
           'Lokales SEO für deine Gemeinden und Regionen',

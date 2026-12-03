@@ -5,26 +5,25 @@
  */
 export const site = {
   name: 'Webron',
-  legalName: 'Webron, Eron Girgin', // TODO: exakte Firmenbezeichnung (z. B. Einzelfirma laut Handelsregister)
+  legalName: 'Eron Girgin (Webron)', // kein Handelsregistereintrag
   founder: 'Eron Girgin',
   tagline: 'Websites, die gefunden werden.',
   description:
     'Webron baut schnelle, SEO-optimierte Websites für KMU, Handwerker und Privatpersonen im Thurgau und in der ganzen Schweiz. Fixpreise ab 750 CHF, Zahlung erst nach Abnahme.',
-  // TODO: echte Kontaktdaten eintragen
-  email: 'hallo@webron.ch',
-  phone: '+41 00 000 00 00', // Anzeigeformat
-  phoneHref: '+41000000000', // für tel:-Links, ohne Leerzeichen
+  email: 'erongirgin2000@gmail.com',
+  phone: '+41 76 346 52 55', // Anzeigeformat
+  phoneHref: '+41763465255', // für tel:-Links, ohne Leerzeichen
   whatsapp: '41763465255', // 076 346 52 55 – internationale Nummer ohne + und ohne Leerzeichen
   address: {
-    street: 'Musterstrasse 1', // TODO
-    zip: '8500', // TODO
-    city: 'Frauenfeld', // TODO
+    street: 'Seestrasse 129',
+    zip: '8266',
+    city: 'Steckborn',
     region: 'Thurgau',
     regionCode: 'TG',
     country: 'CH',
   },
-  // Grobe Koordinaten des Kantons Thurgau (für LocalBusiness). Bei Bedarf genauer setzen.
-  geo: { lat: 47.5536, lng: 8.8987 },
+  // Koordinaten von Steckborn (für LocalBusiness)
+  geo: { lat: 47.6668, lng: 8.9835 },
   areaServed: ['Thurgau', 'Ostschweiz', 'Schweiz'],
   social: {
     // TODO: Profile ergänzen oder leer lassen. Leere Einträge werden nicht ausgegeben.

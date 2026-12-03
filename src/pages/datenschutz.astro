@@ -2,7 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import { site } from '../data/site';
 
-const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
+const updated = '3. Dezember 2026'; // bei Änderungen anpassen
 ---
 
 <PageLayout
@@ -14,17 +14,12 @@ const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
 >
   <section class="container-x pb-24">
     <div class="prose-legal">
-      <p class="rounded-2xl border border-accent/30 bg-accent/5 p-4 text-sm text-fg">
-        Platzhalter-Vorlage nach dem revidierten Schweizer Datenschutzgesetz (DSG). Bitte vor dem Livegang prüfen,
-        an die tatsächlich verwendeten Dienste anpassen und im Zweifel rechtlich prüfen lassen.
-      </p>
       <p>Stand: {updated}</p>
 
       <h2>1. Verantwortliche Stelle</h2>
       <p>
         Verantwortlich für die Bearbeitung von Personendaten auf dieser Website ist:<br />
-        {site.legalName}, {site.address.street}, {site.address.zip}
-        {site.address.city}, Schweiz<br />
+        {site.legalName}, {site.address.street}, {site.address.zip} {site.address.city}, Schweiz<br />
         E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
 
@@ -45,7 +40,7 @@ const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
       <p>
         Dabei können Daten in die USA übermittelt werden. Die Übermittlung erfolgt gestützt auf das Swiss-U.S. Data
         Privacy Framework beziehungsweise die Standardvertragsklauseln der EU-Kommission mit den von der Schweiz
-        anerkannten Anpassungen. [Bitte prüfen und mit dem tatsächlichen Hosting-Anbieter abgleichen.]
+        anerkannten Anpassungen.
       </p>
 
       <h2>4. Kontaktformular, E-Mail und Änderungsanfragen</h2>
@@ -55,8 +50,7 @@ const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
         gegebenenfalls einen Auftrag abzuwickeln.
       </p>
       <p>
-        Formularnachrichten werden über den E-Mail-Dienst Resend (Resend Inc., USA) an uns zugestellt. [Anpassen, falls
-        ein anderer Dienst verwendet wird.] Zum Schutz vor Spam nutzen wir ein unsichtbares Prüffeld und eine Zeitprüfung.
+        Formularnachrichten werden über den E-Mail-Dienst Resend (Resend Inc., USA) an uns zugestellt. Zum Schutz vor Spam nutzen wir ein unsichtbares Prüffeld und eine Zeitprüfung.
         Google reCAPTCHA oder ähnliche Dienste setzen wir nicht ein.
       </p>
       <p>
@@ -85,20 +79,13 @@ const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
         oder Messwerte an uns oder Dritte übertragen.
       </p>
 
-      <h2>8. Statistik</h2>
-      <p>
-        [Falls aktiviert:] Wir verwenden die datenschutzfreundliche Statistiklösung [Plausible Analytics / Umami]. Dabei
-        werden keine Cookies gesetzt und keine personenbezogenen Profile erstellt. IP-Adressen werden nur anonymisiert
-        verarbeitet. [Sonst diesen Abschnitt entfernen.]
-      </p>
-
-      <h2>9. Schriften und externe Inhalte</h2>
+      <h2>8. Schriften und externe Inhalte</h2>
       <p>
         Alle Schriften werden von unserem eigenen Server geladen. Es werden keine Inhalte von Google Fonts oder anderen
         Drittanbietern eingebunden.
       </p>
 
-      <h2>10. Deine Rechte</h2>
+      <h2>9. Deine Rechte</h2>
       <p>Du hast im Rahmen des DSG insbesondere folgende Rechte:</p>
       <ul>
         <li>Auskunft darüber, welche Personendaten wir über dich bearbeiten</li>
@@ -112,13 +99,13 @@ const updated = '3. Dezember 2026'; // TODO: bei Änderungen anpassen
         Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.
       </p>
 
-      <h2>11. Datensicherheit</h2>
+      <h2>10. Datensicherheit</h2>
       <p>
         Diese Website wird ausschliesslich verschlüsselt über HTTPS ausgeliefert. Wir treffen angemessene technische und
         organisatorische Massnahmen, um deine Daten vor Verlust und unberechtigtem Zugriff zu schützen.
       </p>
 
-      <h2>12. Änderungen</h2>
+      <h2>11. Änderungen</h2>
       <p>
         Wir können diese Datenschutzerklärung jederzeit anpassen. Es gilt die jeweils aktuelle, auf dieser Seite
         veröffentlichte Fassung.
