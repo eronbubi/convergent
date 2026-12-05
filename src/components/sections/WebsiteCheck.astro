@@ -328,6 +328,16 @@ const C = 2 * Math.PI * 42;
         body: JSON.stringify({ url, strategy: fd.get('strategy') }),
       });
       const data = await res.json();
+      if (!res.ok && typeof data.fallback === 'string' && data.fallback.startsWith('https://pagespeed.web.dev/')) {
+        const link = document.createElement('a');
+        link.href = data.fallback;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.className = 'text-fg underline underline-offset-4 hover:text-accent';
+        link.textContent = 'PageSpeed Insights öffnen';
+        statusText.replaceChildren(`${data.error} `, link);
+        return;
+      }
       if (!res.ok) throw new Error(data.error ?? 'Unbekannter Fehler');
       show(data as CheckData);
       statusText.textContent = `Ergebnis für ${new URL(data.url).hostname} (${data.strategy === 'desktop' ? 'Desktop' : 'Handy'})`;

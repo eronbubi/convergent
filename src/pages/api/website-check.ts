@@ -98,7 +98,13 @@ export const POST: APIRoute = async (ctx) => {
     if (!res.ok || psi.error) {
       const msg = psi.error?.message ?? '';
       if (res.status === 429 || /quota/i.test(msg)) {
-        return json({ error: 'Der Check ist gerade ausgelastet. Bitte versuch es später nochmals.' }, 503);
+        return json(
+          {
+            error: 'Unser Check ist gerade ausgelastet. Du kannst deine Seite aber direkt bei Google prüfen:',
+            fallback: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(url.toString())}&form_factor=${strategy}`,
+          },
+          503,
+        );
       }
       return json(
         {
