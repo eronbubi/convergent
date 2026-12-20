@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Feed } from "@/components/feed/feed";
 import { Hero } from "@/components/home/hero";
+import { MakeStudio } from "@/components/home/make-studio";
 import { MostCopied } from "@/components/home/most-copied";
 import { TagIndex } from "@/components/home/tag-index";
 import { Reveal } from "@/components/motion";
@@ -17,6 +18,8 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
       <Suspense fallback={<HeroFallback />}>
         <HeroSection />
       </Suspense>
+
+      <MakeStudio />
 
       <section aria-labelledby="tags-title" className="mx-auto max-w-[1440px] px-4 pb-28 sm:px-6 lg:px-10 lg:pb-40">
         <Reveal className="mb-8 flex items-end justify-between gap-6 border-t border-line pt-6">

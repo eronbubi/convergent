@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claudemotion video</title>
+<style>
+  html, body { margin: 0; background: #141311; color: #eee; font: 14px system-ui, sans-serif; }
+  #wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+  canvas { max-width: min(94vw, 900px); max-height: 76vh; width: auto; height: auto; background: #000; box-shadow: 0 10px 40px #0008; }
+  #bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  #scrub { width: min(70vw, 420px); }
+  button { padding: 7px 14px; border-radius: 8px; border: 1px solid #555; background: #222; color: #eee; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div id="bar">
+    <button id="play">Play</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <span id="time">0.00 s</span>
+    <label>Music (optional) <input id="music" type="file" accept="audio/*"></label>
+    <button id="export">Export MP4</button>
+    <span id="status"></span>
+  </div>
+</div>
+<script type="module">
+/* ============ settings of this video ============ */
+const W = 1080, H = 1920;      // 9:16. 16:9 is 1920 x 1080, square 1440 x 1440
+const FPS = 60;
+const DUR = 12;                // seconds
+
+/* ============ motion helpers: every value is a pure function of t ============ */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, k) => a + (b - a) * k;
+/* Apple-style spring: response in seconds, bounce 0 (none) to 0.4 */
+function spring(t, response = 0.6, bounce = 0.1) {
+  if (t <= 0) return 0;
+  const w = 2 * Math.PI / response, z = 1 - bounce;
+  if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+  const d = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + (z * w / d) * Math.sin(d * t));
+}
+const ease = {
+  out: v => 1 - Math.pow(1 - clamp(v), 4),
+  in: v => Math.pow(clamp(v), 3),
+  inOut: v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); },
+};
+const ramp = (t, t0, t1, e = ease.inOut) => e((t - t0) / (t1 - t0));
+const drift = (t, seed = 0, amp = 1, speed = 0.12) => amp * (0.62 * Math.sin(6.2832 * speed * t + seed * 1.7) + 0.38 * Math.sin(6.2832 * speed * 1.618 * t + seed * 3.1));
+
+const cv = document.getElementById('c');
+cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+
+/* ============ THE VIDEO ============
+   draw(t) paints the frame at second t. It must not keep state between frames:
+   no timers, no CSS animation, no Math.random() without a seed. */
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#0c0b0a'; g.fillRect(0, 0, W, H);
+  /* example scene, replace it */
+  const k = spring(t - 0.3, 0.8, 0.12);
+  g.fillStyle = '#f3efe6';
+  g.font = '700 ' + Math.round(W * 0.12) + 'px system-ui, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.globalAlpha = clamp(k * 1.4);
+  g.fillText('Hello', W / 2, H / 2 + (1 - k) * 120 + drift(t, 1, 6));
+  g.globalAlpha = 1;
+}
+
+/* sound cues: [second, type, gain]. Types: 'whoosh', 'tap', 'thud', 'air', 'click'. No tonal beeps. */
+function cues() {
+  return [[0.3, 'whoosh', 0.6]];
+}
+
+/* ============ player ============ */
+let playing = false, t0 = 0, tNow = 0;
+const scrub = document.getElementById('scrub'), timeEl = document.getElementById('time'), statusEl = document.getElementById('status');
+function show(t) { tNow = clamp(t, 0, DUR); draw(tNow); scrub.value = String(Math.round(tNow / DUR * 1000)); timeEl.textContent = tNow.toFixed(2) + ' s'; }
+function loop(now) { if (!playing) return; show((now - t0) / 1000); if (tNow >= DUR) { playing = false; document.getElementById('play').textContent = 'Play'; return; } requestAnimationFrame(loop); }
+document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; if (playing) { if (tNow >= DUR) tNow = 0; t0 = performance.now() - tNow * 1000; requestAnimationFrame(loop); } };
+scrub.oninput = () => { playing = false; show(scrub.value / 1000 * DUR); };
+
+/* ============ sound: music file + synthesized cues, mixed offline ============ */
+const SR = 48000;
+async function renderAudio() {
+  const ac = new OfflineAudioContext(2, Math.ceil(DUR * SR), SR);
+  const file = document.getElementById('music').files[0];
+  if (file) {
+    const buf = await ac.decodeAudioData(await file.arrayBuffer());
+    const src = ac.createBufferSource(), gain = ac.createGain();
+    src.buffer = buf; gain.gain.setValueAtTime(0.8, 0); gain.gain.setValueAtTime(0.8, Math.max(0, DUR - 1.2)); gain.gain.linearRampToValueAtTime(0, DUR);
+    src.connect(gain).connect(ac.destination); src.start(0);
+  }
+  const noise = ac.createBuffer(1, SR * 2, SR), nd = noise.getChannelData(0);
+  let seed = 7; for (let i = 0; i < nd.length; i++) { seed = (seed * 16807) % 2147483647; nd[i] = seed / 1073741823.5 - 1; }
+  const SFX = { whoosh: [0.55, 'bandpass', 900, 2600, 0.7], tap: [0.06, 'highpass', 2500, 2500, 0.5], click: [0.03, 'highpass', 4000, 4000, 0.4], thud: [0.25, 'lowpass', 180, 90, 1.2], air: [1.4, 'bandpass', 1400, 600, 0.35] };
+  for (const [at, type, gn] of cues()) {
+    const p = SFX[type] || SFX.tap, dur = p[0];
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), gnode = ac.createGain();
+    src.buffer = noise; f.type = p[1]; f.frequency.setValueAtTime(p[2], at); f.frequency.exponentialRampToValueAtTime(p[3], at + dur); f.Q.value = 0.9;
+    gnode.gain.setValueAtTime(0, at); gnode.gain.linearRampToValueAtTime(gn * p[4], at + Math.min(0.02, dur / 3)); gnode.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    src.connect(f).connect(gnode).connect(ac.destination); src.start(at, 0, dur + 0.05);
+  }
+  return ac.startRendering();
+}
+
+/* ============ export: every frame drawn at its exact time, encoded to MP4 (Chrome or Edge) ============ */
+document.getElementById('export').onclick = async () => {
+  if (!('VideoEncoder' in window)) { statusEl.textContent = 'Export needs a current Chrome or Edge.'; return; }
+  playing = false;
+  const { Muxer, ArrayBufferTarget } = await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5/+esm');
+  statusEl.textContent = 'Sound...';
+  const audio = await renderAudio();
+  const muxer = new Muxer({ target: new ArrayBufferTarget(), video: { codec: 'avc', width: W, height: H }, audio: { codec: 'opus', numberOfChannels: 2, sampleRate: SR }, fastStart: 'in-memory' });
+  const ve = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { statusEl.textContent = 'Error: ' + e.message; } });
+  ve.configure({ codec: 'avc1.640034', width: W, height: H, bitrate: 14e6, framerate: FPS });
+  const n = Math.round(DUR * FPS);
+  for (let i = 0; i < n; i++) {
+    draw(i / FPS);
+    const fr = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    ve.encode(fr, { keyFrame: i % (FPS * 2) === 0 }); fr.close();
+    while (ve.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 1));
+    if (i % 15 === 0) { statusEl.textContent = 'Frames ' + Math.round(i / n * 100) + ' %'; await new Promise(r => setTimeout(r, 0)); }
+  }
+  await ve.flush();
+  const ae = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { statusEl.textContent = 'Error: ' + e.message; } });
+  ae.configure({ codec: 'opus', sampleRate: SR, numberOfChannels: 2, bitrate: 192000 });
+  const L = audio.getChannelData(0), R = audio.getChannelData(1), step = 960;
+  for (let i = 0; i < audio.length; i += step) {
+    const k = Math.min(step, audio.length - i), data = new Float32Array(k * 2);
+    data.set(L.subarray(i, i + k), 0); data.set(R.subarray(i, i + k), k);
+    const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: k, numberOfChannels: 2, timestamp: Math.round(i * 1e6 / SR), data });
+    ae.encode(ad); ad.close();
+  }
+  await ae.flush();
+  muxer.finalize();
+  const url = URL.createObjectURL(new Blob([muxer.target.buffer], { type: 'video/mp4' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'claudemotion.mp4'; a.click();
+  statusEl.textContent = 'Done: claudemotion.mp4';
+  show(tNow);
+};
+
+show(0);
+</script>
+</body>
+</html>
